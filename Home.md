@@ -1,24 +1,24 @@
-# 🚀 Coin-Ops Platform
+# 🚀 Vibe-Bridge
 
-AI 기반 Web 개발 + Kubernetes GitOps 운영을 결합한 MSA 플랫폼 프로젝트
+AI 기반 소통 유형 분석 플랫폼  
+(Kubernetes GitOps 기반 MSA 인프라 프로젝트)
 
 ---
 
 ## 📌 프로젝트 개요
 
-Coin-Ops Platform은 AI(바이브 코딩)를 활용하여 Web 애플리케이션을 개발하고,  
-이를 Kubernetes 기반 GitOps 환경에서 운영하는 End-to-End 마이크로서비스 아키텍처 프로젝트입니다.
+Vibe-Bridge는 사용자의 말하기 방식, 소통 스타일, 반응 유형을 분석하여  
+개인별 "대화 성향 프로파일"과 유형 간 상호작용을 제시하는 플랫폼입니다.
 
-본 프로젝트는 단순한 애플리케이션 개발이나 클러스터 구축이 아닌,
+이 프로젝트의 핵심 목적은 단순한 웹 개발이 아니라,
 
-- AI 기반 웹 개발
-- 컨테이너화 및 MSA 분리
-- Kubernetes 워크로드 설계
-- GitOps 기반 자동 배포
-- 확장성과 장애 대응 전략 검증
-- 관측성 및 보안 구조 설계
+- AI 기반 분석 워크로드 구성
+- 마이크로서비스 아키텍처 설계
+- Kubernetes 기반 워크로드 배포
+- GitOps 기반 자동화 운영
+- 확장성 및 장애 대응 검증
 
-까지 포함하는 플랫폼 구축을 목표로 합니다.
+을 통해 실무 수준의 인프라 설계를 증명하는 것입니다.
 
 ---
 
@@ -32,13 +32,13 @@ User
 
 ### Application Layer
 
-- Frontend (Deployment / Stateless / HPA)
-- Backend (Deployment / REST API / HPA)
-- Worker (CronJob 기반 Batch 처리)
+- Frontend: Vibe-Check UI (Deployment / Stateless / HPA)
+- Backend: Analysis Engine (Deployment / LLM 연동 / HPA)
+- Worker: Global Stat Analyzer (CronJob 기반 Batch 처리)
 
 ### Data Layer
 
-- MySQL (StatefulSet + PersistentVolumeClaim)
+- MySQL: User & Vibe Data (StatefulSet + PVC)
 
 ---
 
@@ -52,7 +52,7 @@ User
 → Frontend Service  
 → Frontend Pod  
 
-### 🔹 내부 서비스 통신
+### 🔹 내부 통신
 
 Frontend  
 → Backend Service (ClusterIP)  
@@ -66,16 +66,14 @@ Backend / Worker
 
 ## 🔄 GitOps 배포 흐름
 
-1. AI 기반 Web 코드 개발
-2. GitLab Push
-3. GitLab CI에서 Docker 이미지 빌드
-4. GitLab Registry Push
-5. Helm Chart 업데이트
-6. ArgoCD가 변경 감지
-7. Kubernetes 자동 동기화
+1. 코드 GitLab Push
+2. GitLab CI에서 Docker 이미지 빌드
+3. GitLab Registry Push
+4. Helm Chart 버전 업데이트
+5. ArgoCD가 변경 감지
+6. Kubernetes 자동 동기화 및 배포
 
-Git을 Single Source of Truth로 유지하며  
-클러스터 상태와 선언 상태의 Drift를 최소화합니다.
+Git을 Single Source of Truth로 유지합니다.
 
 ---
 
@@ -83,21 +81,22 @@ Git을 Single Source of Truth로 유지하며
 
 - Frontend / Backend → HPA 기반 자동 확장
 - MySQL → StatefulSet + PVC 기반 데이터 영속성
-- Pod 장애 시 자동 복구
-- ArgoCD 기반 롤백 지원
-- 향후 Prometheus / Grafana / Loki 도입 예정
+- CronJob → 배치 분석 수행 후 자동 종료
+- ArgoCD 기반 롤백 가능 구조
+- Prometheus / Grafana / Loki 연계 예정
 - NetworkPolicy 적용 예정
 
 ---
 
 ## 🎯 프로젝트를 통해 검증한 역량
 
-- AI 기반 웹 개발 경험
+- AI API 연동 백엔드 설계
+- MSA 구조 설계 및 서비스 분리
+- Stateful vs Stateless 워크로드 구분
+- GitOps 기반 운영 모델 구현
+- 장애 대응 및 오토스케일링 검증
 - Kubernetes 워크로드 설계 능력
-- MSA 서비스 분리 전략 이해
-- Stateful vs Stateless 아키텍처 구분
-- GitOps 기반 운영 모델 이해
-- 확장성과 장애 대응 설계 경험
+- 관측성 및 보안 설계 이해
 
 ---
 
@@ -107,13 +106,3 @@ Git을 Single Source of Truth로 유지하며
 - Deployment & GitOps 흐름
 - Monitoring 설계
 - Troubleshooting 기록
-
----
-
-## 🚀 향후 확장 계획
-
-- DB Replication 구성
-- Backup 자동화
-- Multi-Environment 분리 (dev / staging / prod)
-- Canary / Blue-Green 배포 전략 적용
-- Service Mesh 도입 검토
