@@ -1,45 +1,48 @@
 # 🚀 Coin-Ops Platform
 
-온프레미스 Kubernetes 기반 MSA 3-Tier 아키텍처 플랫폼
+AI 기반 Web 개발 + Kubernetes GitOps 운영을 결합한 MSA 플랫폼 프로젝트
 
 ---
 
-## 📌 프로젝트 소개
+## 📌 프로젝트 개요
 
-Coin-Ops Platform은 Kubernetes 기반으로 구성된 마이크로서비스 아키텍처(MSA) 인프라 프로젝트입니다.
+Coin-Ops Platform은 AI(바이브 코딩)를 활용하여 Web 애플리케이션을 개발하고,  
+이를 Kubernetes 기반 GitOps 환경에서 운영하는 End-to-End 마이크로서비스 아키텍처 프로젝트입니다.
 
-이 프로젝트의 목적은 애플리케이션 개발이 아닌 **클러스터 설계, 네트워크 구조 이해, GitOps 배포 전략, 확장성과 장애 대응 설계 능력**을 증명하는 것입니다.
+본 프로젝트는 단순한 애플리케이션 개발이나 클러스터 구축이 아닌,
 
-구성 요소:
+- AI 기반 웹 개발
+- 컨테이너화 및 MSA 분리
+- Kubernetes 워크로드 설계
+- GitOps 기반 자동 배포
+- 확장성과 장애 대응 전략 검증
+- 관측성 및 보안 구조 설계
 
-- Kubernetes (Master 1 / Worker 2)
-- MetalLB (온프레미스 LoadBalancer)
-- Nginx Ingress Controller
-- Frontend / Backend / Worker (MSA)
-- MySQL (StatefulSet + PVC)
-- GitLab CI
-- ArgoCD (GitOps)
-
----
-
-## 🏗 아키텍처 한 줄 설명
-
-> 외부 트래픽은 MetalLB + Ingress를 통해 유입되며,  
-> 내부 서비스는 ClusterIP 기반으로 통신하고,  
-> 데이터는 StatefulSet + PersistentVolume으로 영속성을 보장하는 3-Tier MSA 구조
+까지 포함하는 플랫폼 구축을 목표로 합니다.
 
 ---
 
-## 🖼 전체 아키텍처 다이어그램
+## 🏗 아키텍처 요약
 
-> draw.io XML 기반으로 구성됨
+### External Layer
 
+User  
+→ MetalLB  
+→ Nginx Ingress Controller  
 
-![Architecture Diagram](./images/architecture.png)
+### Application Layer
+
+- Frontend (Deployment / Stateless / HPA)
+- Backend (Deployment / REST API / HPA)
+- Worker (CronJob 기반 Batch 처리)
+
+### Data Layer
+
+- MySQL (StatefulSet + PersistentVolumeClaim)
 
 ---
 
-## 🌐 트래픽 흐름 요약
+## 🌐 트래픽 흐름
 
 ### 🔹 외부 트래픽
 
@@ -49,87 +52,68 @@ User
 → Frontend Service  
 → Frontend Pod  
 
----
+### 🔹 내부 서비스 통신
 
-### 🔹 내부 API 통신
-
-Frontend Pod  
+Frontend  
 → Backend Service (ClusterIP)  
 → Backend Pod  
 
----
-
-### 🔹 데이터베이스 통신
-
 Backend / Worker  
 → MySQL Service (ClusterIP)  
-→ MySQL Pod (StatefulSet + PVC)  
+→ MySQL Pod  
 
 ---
 
-## 🧠 핵심 설계 포인트
+## 🔄 GitOps 배포 흐름
 
-### 1️⃣ Service 기반 통신 구조
+1. AI 기반 Web 코드 개발
+2. GitLab Push
+3. GitLab CI에서 Docker 이미지 빌드
+4. GitLab Registry Push
+5. Helm Chart 업데이트
+6. ArgoCD가 변경 감지
+7. Kubernetes 자동 동기화
 
-- Pod IP는 고정되지 않음
-- Service가 고정 진입점 역할 수행
-- 내부 DNS 기반 서비스 디스커버리
-
----
-
-### 2️⃣ Stateless / Stateful 분리
-
-Frontend / Backend  
-→ Deployment (Stateless)  
-→ HPA 적용 가능  
-
-MySQL  
-→ StatefulSet  
-→ PersistentVolumeClaim 연결  
+Git을 Single Source of Truth로 유지하며  
+클러스터 상태와 선언 상태의 Drift를 최소화합니다.
 
 ---
 
-### 3️⃣ GitOps 기반 배포 흐름
+## ⚙️ 확장 및 운영 전략
 
-1. 개발자 Git Push
-2. GitLab CI에서 이미지 빌드
-3. GitLab Registry Push
-4. Helm Chart 버전 업데이트
-5. ArgoCD가 변경 감지
-6. Kubernetes 자동 동기화
-
----
-
-## 📂 문서 목록
-
-- [Architecture 상세 문서](./ARCHITECTURE.md)
-- [Deployment & GitOps 흐름](./DEPLOYMENT.md)
-- [Monitoring 설계](./MONITORING.md)
-- [Troubleshooting 기록](./TROUBLESHOOTING.md)
+- Frontend / Backend → HPA 기반 자동 확장
+- MySQL → StatefulSet + PVC 기반 데이터 영속성
+- Pod 장애 시 자동 복구
+- ArgoCD 기반 롤백 지원
+- 향후 Prometheus / Grafana / Loki 도입 예정
+- NetworkPolicy 적용 예정
 
 ---
 
-## 🎯 설계 목표
+## 🎯 프로젝트를 통해 검증한 역량
 
-- Kubernetes 네트워크 구조 이해
-- Service / Ingress 동작 원리 학습
-- StatefulSet과 Deployment 차이 명확화
-- GitOps 기반 운영 모델 구축
-- 장애 대응 및 확장 전략 검증
-
----
-
-## 🧪 테스트 시나리오
-
-- MySQL Pod 삭제 → PVC 기반 데이터 유지 확인
-- Backend 부하 테스트 → HPA 자동 확장 확인
-- 잘못된 이미지 배포 → ArgoCD 롤백 확인
+- AI 기반 웹 개발 경험
+- Kubernetes 워크로드 설계 능력
+- MSA 서비스 분리 전략 이해
+- Stateful vs Stateless 아키텍처 구분
+- GitOps 기반 운영 모델 이해
+- 확장성과 장애 대응 설계 경험
 
 ---
 
-## 🔜 향후 확장 계획
+## 📂 상세 문서
 
-- Prometheus + Grafana 모니터링 스택 구축
-- Loki 로그 수집
-- Alertmanager 연동
-- NetworkPolicy 적용
+- [Architecture 상세 설계](./ARCHITECTURE.md)
+- Deployment & GitOps 흐름
+- Monitoring 설계
+- Troubleshooting 기록
+
+---
+
+## 🚀 향후 확장 계획
+
+- DB Replication 구성
+- Backup 자동화
+- Multi-Environment 분리 (dev / staging / prod)
+- Canary / Blue-Green 배포 전략 적용
+- Service Mesh 도입 검토
