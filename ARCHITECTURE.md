@@ -1,136 +1,123 @@
-# 🚀 Coin-Ops Platform
+# Coin-Ops 플랫폼 아키텍처
 
-온프레미스 Kubernetes 기반 MSA 3-Tier 아키텍처 플랫폼
+## 1. 프로젝트 목표
 
----
+이 프로젝트는 온프레미스 환경에서 3-Tier 마이크로서비스 워크로드를 배포, 확장 및 관리할 수 있는 GitOps 기반 Kubernetes 플랫폼을 구축하는 것을 목표로 한다.
 
-## 📌 프로젝트 소개
-
-Coin-Ops Platform은 Kubernetes 기반으로 구성된 마이크로서비스 아키텍처(MSA) 인프라 프로젝트입니다.
-
-이 프로젝트의 목적은 애플리케이션 개발이 아닌 **클러스터 설계, 네트워크 구조 이해, GitOps 배포 전략, 확장성과 장애 대응 설계 능력**을 증명하는 것입니다.
-
-구성 요소:
-
-- Kubernetes (Master 1 / Worker 2)
-- MetalLB (온프레미스 LoadBalancer)
-- Nginx Ingress Controller
-- Frontend / Backend / Worker (MSA)
-- MySQL (StatefulSet + PVC)
-- GitLab CI
-- ArgoCD (GitOps)
+이 프로젝트의 초점은 애플리케이션 개발이 아닌 인프라 구축에 있다.
 
 ---
 
-## 🏗 아키텍처 한 줄 설명
+## 2. 클러스터 개요
 
-> 외부 트래픽은 MetalLB + Ingress를 통해 유입되며,  
-> 내부 서비스는 ClusterIP 기반으로 통신하고,  
-> 데이터는 StatefulSet + PersistentVolume으로 영속성을 보장하는 3-Tier MSA 구조
-
----
-
-## 🖼 전체 아키텍처 다이어그램
-
-> draw.io XML 기반으로 구성됨
-
-(여기에 다이어그램 이미지 업로드 후 아래처럼 첨부)
-
-![Architecture Diagram](./images/architecture.png)
+- Kubernetes 클러스터: Master 1대 / Worker 2대
+- CI/CD: GitLab CI
+- GitOps: ArgoCD
+- LoadBalancer: MetalLB
+- Ingress Controller: Nginx
 
 ---
 
-## 🌐 트래픽 흐름 요약
+## 3. 네임스페이스 설계
 
-### 🔹 외부 트래픽
+애플리케이션 네임스페이스:  
+coin-platform  
 
-User  
-→ MetalLB External IP  
-→ Nginx Ingress Controller  
-→ Frontend Service  
-→ Frontend Pod  
+모니터링 네임스페이스 (2단계):  
+monitoring  
 
 ---
 
-### 🔹 내부 API 통신
+## 4. 워크로드 아키텍처
 
-Frontend Pod  
-→ Backend Service (ClusterIP)  
-→ Backend Pod  
+### 4.1 Frontend (Deployment)
 
----
-
-### 🔹 데이터베이스 통신
-
-Backend / Worker  
-→ MySQL Service (ClusterIP)  
-→ MySQL Pod (StatefulSet + PVC)  
+- Stateless 구조
+- Ingress를 통해 외부 노출
+- 내부 통신은 ClusterIP Service 사용
+- HPA 적용 대상
 
 ---
 
-## 🧠 핵심 설계 포인트
+### 4.2 Backend (Deployment)
 
-### 1️⃣ Service 기반 통신 구조
-
-- Pod IP는 고정되지 않음
-- Service가 고정 진입점 역할 수행
-- 내부 DNS 기반 서비스 디스커버리
-
----
-
-### 2️⃣ Stateless / Stateful 분리
-
-Frontend / Backend  
-→ Deployment (Stateless)  
-→ HPA 적용 가능  
-
-MySQL  
-→ StatefulSet  
-→ PersistentVolumeClaim 연결  
+- REST API 서버
+- `/metrics` 엔드포인트 제공
+- ClusterIP를 통해 MySQL과 통신
+- HPA 적용 대상
 
 ---
 
-### 3️⃣ GitOps 기반 배포 흐름
+### 4.3 Worker (CronJob)
 
-1. 개발자 Git Push
-2. GitLab CI에서 이미지 빌드
-3. GitLab Registry Push
+- 주기적으로 실행되는 배치 작업
+- MySQL에 데이터 기록
+- Kubernetes Job 라이프사이클을 보여주기 위한 구성
+
+---
+
+### 4.4 Database (StatefulSet)
+
+- MySQL
+- PersistentVolumeClaim 연결
+- 데이터 영속성 보장
+- 내부 전용 접근 (ClusterIP Service)
+
+---
+
+## 5. 트래픽 흐름
+
+외부 트래픽:
+
+User → MetalLB External IP → Nginx Ingress Controller → Frontend Service → Frontend Pod
+
+내부 트래픽:
+
+Frontend → Backend Service → Backend Pod  
+
+Backend / Worker → MySQL Service → MySQL Pod  
+
+---
+
+## 6. 배포 흐름 (GitOps)
+
+1. 개발자가 GitLab에 코드 Push
+2. GitLab CI가 Docker 이미지 빌드
+3. 이미지가 GitLab Registry에 Push
 4. Helm Chart 버전 업데이트
-5. ArgoCD가 변경 감지
-6. Kubernetes 자동 동기화
+5. ArgoCD가 변경 사항 감지
+6. Kubernetes 클러스터가 자동으로 동기화
 
 ---
 
-## 📂 문서 목록
+## 7. 확장 전략
 
-- [Architecture 상세 문서](./ARCHITECTURE.md)
-- [Deployment & GitOps 흐름](./DEPLOYMENT.md)
-- [Monitoring 설계](./MONITORING.md)
-- [Troubleshooting 기록](./TROUBLESHOOTING.md)
-
----
-
-## 🎯 설계 목표
-
-- Kubernetes 네트워크 구조 이해
-- Service / Ingress 동작 원리 학습
-- StatefulSet과 Deployment 차이 명확화
-- GitOps 기반 운영 모델 구축
-- 장애 대응 및 확장 전략 검증
+- Frontend & Backend: Horizontal Pod Autoscaler
+- MySQL: StatefulSet (단일 인스턴스)
+- Worker: CronJob (스케줄 기반 실행)
 
 ---
 
-## 🧪 테스트 시나리오
+## 8. 보안 모델
 
-- MySQL Pod 삭제 → PVC 기반 데이터 유지 확인
-- Backend 부하 테스트 → HPA 자동 확장 확인
-- 잘못된 이미지 배포 → ArgoCD 롤백 확인
+- 내부 서비스는 ClusterIP 사용
+- 외부 노출은 Ingress를 통해서만 허용
+- DB 계정 정보는 Kubernetes Secret에 저장
+- 향후: NetworkPolicy 적용 예정
 
 ---
 
-## 🔜 향후 확장 계획
+## 9. 장애 시나리오 (계획된 테스트)
+
+- MySQL Pod 삭제 → 데이터 영속성 확인
+- 오류가 있는 이미지 배포 → ArgoCD 롤백 확인
+- CPU 부하 테스트 → HPA 자동 확장 확인
+
+---
+
+## 10. 향후 확장 계획
 
 - Prometheus + Grafana 모니터링 스택 구축
 - Loki 로그 수집
-- Alertmanager 연동
+- Alertmanager + Slack 연동
 - NetworkPolicy 적용
