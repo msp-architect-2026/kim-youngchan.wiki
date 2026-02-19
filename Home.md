@@ -34,7 +34,6 @@ Coin-Ops Platform은 Kubernetes 기반으로 구성된 마이크로서비스 아
 
 > draw.io XML 기반으로 구성됨
 
-(여기에 다이어그램 이미지 업로드 후 아래처럼 첨부)
 
 ![Architecture Diagram](./images/architecture.png)
 
