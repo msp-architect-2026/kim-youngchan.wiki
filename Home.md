@@ -19,7 +19,6 @@ DropX는 5,000명의 User 동시 접속 환경에서도 재고 정합성을 보�
 - [Infrastructure Architecture](./05-Infrastructure-Architecture)
 - [Performance Test](./06-Performance-Test)
 - [Troubleshooting](./07-Troubleshooting)
-- [Runbook](./08-Runbook)
 
 ---
 
