@@ -1,4 +1,3 @@
-### 📄 04-Application-Architecture (앱 아키텍처)
 MSA 구조와 내부 로직 흐름을 기술합니다.
 
 # 🏗️ Application Architecture
