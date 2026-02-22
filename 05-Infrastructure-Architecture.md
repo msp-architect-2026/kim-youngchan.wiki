@@ -8,7 +8,7 @@
 
 
 
-![Infra Architecture](<img width="2112" height="1578" alt="최종 아키텍처 이미지 drawio" src="https://github.com/user-attachments/assets/007d7e4b-3fc2-45d1-81f8-825feb3fc55e" />)
+![Infra Architecture]<img width="2112" height="1578" alt="최종 아키텍처 이미지 drawio" src="https://github.com/user-attachments/assets/007d7e4b-3fc2-45d1-81f8-825feb3fc55e" />
 
 ---
 
