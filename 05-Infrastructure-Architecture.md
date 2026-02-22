@@ -10,3 +10,43 @@ Redis와 MySQL은 StatefulSet으로 구성하여 노드 장애 시에도 데이�
 
 ## 3. Observability (모니터링)
 Prometheus와 Grafana를 통해 RPS, 에러율, HPA 확장 로그를 실시간 관측합니다.
+
+# 🌐 Infrastructure Architecture
+
+## 전체 구조
+
+![infra](../images/infra.png)
+
+---
+
+## 트래픽 흐름
+
+1. k6 → MetalLB
+2. MetalLB → Nginx Ingress
+3. Ingress → API Gateway
+4. Gateway → 각 서비스
+
+---
+
+## Auto Scaling 전략
+
+- 대상: Order Service
+- 방식: HPA (CPU 기반)
+- Scale: 1 → 5 Pods
+
+---
+
+## Storage 전략
+
+- MySQL: StatefulSet + PVC
+- Redis: PVC 영속화
+- Backend Storage: NFS
+
+---
+
+## GitOps Flow
+
+1. GitLab CI 이미지 빌드
+2. Registry Push
+3. ArgoCD Sync
+4. Kubernetes Apply
