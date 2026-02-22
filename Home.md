@@ -45,4 +45,4 @@ DropX는 5,000명의 User 동시 접속 환경에서도 재고 정합성을 보�
 ## 🔗 Repository
 
 - Main Repo: (여기에 링크)
-- Kanban: (여기에 링크)
+- Kanban: (https://github.com/orgs/msp-architect-2026/projects/13)
