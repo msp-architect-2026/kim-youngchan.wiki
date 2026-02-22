@@ -11,7 +11,7 @@ Redis와 MySQL은 StatefulSet으로 구성하여 노드 장애 시에도 데이�
 ## 3. Observability (모니터링)
 Prometheus와 Grafana를 통해 RPS, 에러율, HPA 확장 로그를 실시간 관측합니다.
 
-# 🌐 Infrastructure Architecture
+---
 
 ## 전체 구조
 
