@@ -19,3 +19,4 @@ graph TD
     Product --> Cache[(Redis: 정보 캐싱)]
     Order --> Redis_Stock[(Redis: Atomic 재고 관리)]
     Redis_Stock -->|성공 시| MySQL[(MySQL: 최종 주문 저장)]
+```
