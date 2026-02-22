@@ -1,116 +1,38 @@
-# 🚀 Vibe-Bridge  
-AI 기반 소통 유형 분석 플랫폼  
-*Kubernetes GitOps 기반 MSA 인프라 프로젝트*
+# 🛒 DropX Wiki
+
+> 대규모 선착순 주문 시스템 설계 문서
 
 ---
 
 ## 📌 프로젝트 개요
 
-Vibe-Bridge는 사용자의 말하기 방식, 소통 스타일, 반응 유형을 분석하여  
-개인별 **대화 성향 프로파일**과 유형 간 상호작용을 제시하는 플랫폼입니다.
-
-이 프로젝트의 핵심 목적은 단순한 웹 개발이 아니라,  
-실무 수준의 Kubernetes 기반 인프라 설계를 증명하는 것입니다.
+DropX는 5,000명의 User 동시 접속 환경에서도 재고 정합성을 보장하기 위해 설계된 Kubernetes 기반 MSA 주문 시스템입니다.
 
 ---
 
-## 🎯 프로젝트 목표
+## 🧭 문서 목차
 
-- AI 기반 분석 워크로드 구성
-- 마이크로서비스 아키텍처(MSA) 설계
-- Kubernetes 기반 워크로드 배포
-- GitOps 기반 자동화 운영
-- 확장성 및 장애 대응 검증
-
----
-
-## 🏗 아키텍처 요약
-
-### 🔹 External Layer
-
-User  
-→ MetalLB  
-→ Nginx Ingress Controller  
-
-### 🔹 Application Layer
-
-- **Frontend**  
-  - Deployment / Stateless / HPA
-
-- **Backend**  
-  - Deployment / LLM 연동 / HPA
-
-- **Worker**  
-  - CronJob 기반 Batch 처리
-
-### 🔹 Data Layer
-
-- **MySQL**  
-  - StatefulSet + PVC
+- [Screen Composition](./01-Screen-Composition)
+- [API Specification](./02-API-Specification)
+- [ERD](./03-ERD)
+- [Application Architecture](./04-Application-Architecture)
+- [Infrastructure Architecture](./05-Infrastructure-Architecture)
+- [Performance Test](./06-Performance-Test)
+- [Troubleshooting](./07-Troubleshooting)
+- [Runbook](./08-Runbook)
 
 ---
 
-## 🌐 트래픽 흐름
+## 🎯 핵심 설계 포인트
 
-### 외부 트래픽
-
-User  
-→ MetalLB External IP  
-→ Nginx Ingress Controller  
-→ Frontend Service  
-→ Frontend Pod  
-
-### 내부 통신
-
-Frontend  
-→ Backend Service (ClusterIP)  
-→ Backend Pod  
-
-Backend / Worker  
-→ MySQL Service (ClusterIP)  
-→ MySQL Pod  
+- Redis Atomic 연산 기반 재고 보호
+- HPA 기반 트래픽 자동 확장
+- ArgoCD GitOps 배포
+- Prometheus/Grafana 관측
 
 ---
 
-## 🔄 GitOps 배포 흐름
+## 🔗 Repository
 
-1. 코드 GitLab Push  
-2. GitLab CI에서 Docker 이미지 빌드  
-3. GitLab Registry Push  
-4. Helm Chart 버전 업데이트  
-5. ArgoCD가 변경 감지  
-6. Kubernetes 자동 동기화 및 배포  
-
-> Git을 Single Source of Truth로 유지합니다.
-
----
-
-## ⚙️ 확장 및 운영 전략
-
-- Frontend / Backend → HPA 기반 자동 확장
-- MySQL → StatefulSet + PVC 기반 데이터 영속성
-- CronJob → 배치 분석 수행 후 자동 종료
-- ArgoCD 기반 롤백 가능 구조
-- Prometheus / Grafana / Loki 연계 예정
-- NetworkPolicy 적용 예정
-
----
-
-## 🎓 프로젝트를 통해 검증한 역량
-
-- AI API 연동 백엔드 설계
-- MSA 구조 설계 및 서비스 분리
-- Stateful vs Stateless 워크로드 구분
-- GitOps 기반 운영 모델 구현
-- 장애 대응 및 오토스케일링 검증
-- Kubernetes 워크로드 설계 능력
-- 관측성 및 보안 설계 이해
-
----
-
-## 📂 상세 문서
-
-- Architecture 상세 설계
-- Deployment & GitOps 흐름
-- Monitoring 설계
-- Troubleshooting 기록
+- Main Repo: (여기에 링크)
+- Kanban: (여기에 링크)
