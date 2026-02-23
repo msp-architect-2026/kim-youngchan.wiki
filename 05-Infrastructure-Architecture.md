@@ -6,7 +6,7 @@
 
 ## 1. 전체 구조도 (High-Level Design)
 
-![DropX Infra Architecture](https://raw.githubusercontent.com/msp-architect-2026/kim-youngchan/main/%EC%B5%9C%EC%A2%85%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EC%9D%B4%EB%AF%B8%EC%A7%80.drawio.png)
+![DropX Infra Architecture](https://github.com/msp-architect-2026/kim-youngchan/blob/main/docs/%EC%B5%9C%EC%A2%85%20%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98%20%EC%9D%B4%EB%AF%B8%EC%A7%80.drawio.png
 
 ---
 
