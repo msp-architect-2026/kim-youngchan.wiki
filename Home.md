@@ -39,7 +39,6 @@ DropX는 5,000명의 User 동시 접속 환경에서도 재고 정합성을 보�
 - Prometheus/Grafana 관측
 - StatefulSet을 활용한 데이터 영속성 보장
 - Ingress Controller를 통한 L7 로드밸런싱 및 보안
-- 가용성 검증을 위한 Chaos Engineering
 ---
 
 ## 🔗 Repository
