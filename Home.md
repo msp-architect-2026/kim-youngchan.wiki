@@ -59,20 +59,12 @@ Git Push → GitLab CI(Build) → Helm Update → ArgoCD Sync → K8s Rollout
 
 ## 4️⃣ System Architecture
 
-아래는 본 프로젝트의 전체 시스템 구조도입니다.
+>아래는 본 프로젝트의 전체 시스템 구조도입니다.
+<img width="2106" height="1794" alt="쿠버네티스 아키텍처 drawio" src="https://github.com/user-attachments/assets/221b1732-caa8-427f-8865-e164a17fd893" />
 
-<img width="2112" height="1578" alt="최종 아키텍처 이미지 drawio" src="https://github.com/user-attachments/assets/14ac94c6-6bba-46db-bf5b-a09dadf1bd0e" />
+---
 
-### 질문 후 수정 사항
 
-| Node | Role | 주요 구성 |
-|------|------|----------|
-| PC #1 | k3s Cluster | App, Redis, MySQL, Prometheus, Grafana |
-| PC #2 | External Tools | GitLab, Runner, k6 |
-
-> 제한된 로컬 리소스 환경(16GB RAM) 에서도 실제 Kubernetes 동작을 검증하기 위해 경량 배포판인 k3s를 채택했습니다.
-> k8s -> k3s 로 변경되면 내장된 Klipper LB를 쓰는게 아닌 기존 컨셉의 MetalLB로 유지하겠습니다. 
-> 멘토링 후 확정이 된다면 위의 이미지를 환경 구성에 맞게 수정하여 변경하겠습니다.
 ---
 
 ##  5️⃣ Kubernetes Workload 설계
