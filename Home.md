@@ -119,6 +119,97 @@ Git Push → GitLab CI(Build) → Helm Update → ArgoCD Sync → K8s Rollout
 
 ##  6️⃣ Tech Stack & Why
 
+### Container & Orchestration
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **Orchestration** | ![K3s](https://img.shields.io/badge/K3s-FFC61C?style=for-the-badge&logo=kubernetes&logoColor=black) | 경량 Kubernetes 클러스터 (control + worker) |
+
+| **Runtime** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=Docker&logoColor=white) | 애플리케이션 컨테이너화 |
+
+
+
+### 데이터 스토리지
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **RDBMS** | ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=MySQL&logoColor=white) | 영속성 계층, 주문 데이터 저장, ACID 보장 |
+
+| **In-Memory DB** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=Redis&logoColor=white) | 재고 선점, Race Condition 방지, 실시간 처리 |
+
+
+
+### 백엔드
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **Web Framework** | ![FastAPI](https://img.shields.io/badge/FastAPI-009485?style=for-the-badge&logo=FastAPI&logoColor=white) | Auth, Product, Order 서비스 |
+
+| **API 보안** | ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) | 인증/권한 관리, 최소 payload(sub, role, exp) |
+
+
+
+### 프론트엔드 / UI
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **Framework** | ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=React&logoColor=black) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=Next.js&logoColor=white) | 사용자 및 관리자 화면 구현 |
+
+| **Styling** | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=Tailwind-CSS&logoColor=white) | UI 컴포넌트 스타일링 |
+
+| **Visualization** | ![Recharts](https://img.shields.io/badge/Recharts-22b5bf?style=for-the-badge) | 실시간 메트릭/그래프 표시 |
+
+
+
+### Observability / Monitoring
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **Metrics** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | Pod / App / Redis / MySQL 모니터링 |
+
+| **Dashboard** | ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=Grafana&logoColor=white) | 실시간 KPI 시각화 |
+
+| **Alerting** | ![Alertmanager](https://img.shields.io/badge/Alertmanager-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | 장애 / 이상 징후 알림 |
+
+
+
+### 운영 / 배포 관리
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **CI/CD** | ![GitLab](https://img.shields.io/badge/GitLab_CI-FC6D26?style=for-the-badge&logo=GitLab&logoColor=white) | Git 기반 파이프라인, Helm Chart 빌드 |
+
+| **Helm** | ![Helm](https://img.shields.io/badge/Helm-0F1628?style=for-the-badge&logo=Helm&logoColor=white) | 환경별 앱 배포 템플릿 |
+
+| **CD** | ![ArgoCD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=for-the-badge&logo=Argo-CD&logoColor=white) | GitOps 기반 지속적 배포 |
+
+
+
+### 테스트 & 부하 시뮬레이션
+
+| 범주 | 기술 / 도구 | 역할 / 설명 |
+
+| :--- | :--- | :--- |
+
+| **Load Testing** | ![k6](https://img.shields.io/badge/k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white) | 외부 PC에서 5,000 VU 시뮬레이션 |
+
+| **Performance** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | p95, Pod scaling, CPU/Memory 확인 |
+
+
+
+<br>
 ### 인프라 및 모니터링
 * **Kubernetes (Bare-Metal):** MSA 운영 최적화, Self-Healing, HPA 자동 확장 (VM 3대 클러스터링)
 * **MetalLB + Nginx Ingress:** 베어메탈 환경의 L4/L7 라우팅 및 TLS 시뮬레이션
