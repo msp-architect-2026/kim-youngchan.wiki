@@ -59,11 +59,15 @@ Git Push → GitLab CI(Build) → Helm Update → ArgoCD Sync → K8s Rollout
 
 ## 4️⃣ System Architecture
 
->아래는 본 프로젝트의 전체 시스템 구조도입니다.
-<img width="2106" height="1794" alt="쿠버네티스 아키텍처 drawio" src="https://github.com/user-attachments/assets/221b1732-caa8-427f-8865-e164a17fd893" />
+> 아래 이미지는 본 프로젝트의 쿠버네티스 인프라 아키텍처입니다.
+
+<img width="2106" height="1794" alt="쿠버네티스 아키텍처 drawio" src="https://github.com/user-attachments/assets/e1a9f3b2-b558-40d6-8928-10a430ba93cb" />
 
 ---
 
+>아래 이미지는 본 프로젝트 아키텍처 흐름을 쉽게 파악하기 위한 이미지입니다.
+
+<img width="2112" height="1578" alt="서비스 흐름도 drawio" src="https://github.com/user-attachments/assets/fe8c1517-f03d-42d8-b617-66bd07c72f92" />
 
 ---
 
