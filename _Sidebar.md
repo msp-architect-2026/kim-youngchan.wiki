@@ -11,19 +11,19 @@
 ### 🏗 아키텍처 & 설계
 * __📐 [[전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]__
 * __🔄 [[서비스 흐름도](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)]__
-* __⚡ [[재고 동시성 제어](https://claude.ai/chat/%EC%9E%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)]__
-* __📦 [[리소스 예산 계획](https://claude.ai/chat/%EB%A6%AC%EC%86%EC%82%B0-%EA%B3%84%ED%9A%8D)]__
+* __⚡ [[재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)]__
+* __📦 [[리소스 예산 계획](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%98%88%EC%82%B0-%EA%B3%84%ED%9A%8D)]__
 * __🗂 [[디렉토리 구조](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)]__
 
 ---
 
 ### 🛠 기술 문서
 * __🧾 [[API 명세서](https://claude.ai/ch5%EC%84%B8%EC%84%9C)]__
-* __📊 [[ERD 및 데이터 모델](https://claude.B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)]__
+* __📊 [[ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81)]__
 * __🔧 [[MySQL DDL](https://claude.ai/chat/MySQL-DDL)](MySQL-DDL)__
 * __📝 [[Redis Lua Script](https://claude.ai/chat/Redis-Lua-Script)]__
 * __🔐 [[JWT 인증 구현](https://claude.aiA6%9D-%EA%B5%AC%ED%98%84)]__
-* __🔨 [[트러블슈팅](https://claude.ai/chat/EB%B8%94%EC%8A%88%ED%8C%85)]__
+* __🔨 [[트러블슈팅](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)]__
 
 ---
 
