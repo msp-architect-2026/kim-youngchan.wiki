@@ -1,8 +1,8 @@
-##  7️⃣ API 명세서 (v1.0 Draft)
+##  API 명세서 (v1.0 Draft)
 
 **Base URL:** `/api`
 
-###  7-1. 인증 (Auth)
+###  인증 (Auth)
 
 | Method | Endpoint | Description | Request Body | Response (Success) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -10,7 +10,7 @@
 | `POST` | `/login` | 로그인 | `{"email": "...", "password": "..."}` | `{"accessToken": "...", "userId": 1, "name": "..."}` |
 | `GET` | `/me` | 내 정보 조회 | `Header: Authorization: Bearer {token}` | `{"id": 1, "email": "...", "name": "..."}` |
 
-###  7-2. 운동화 상품 (Sneaker Product)
+###  운동화 상품 (Sneaker Product)
 
 | Method | Endpoint | Description | Request Body | Response (Success) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -19,7 +19,7 @@
 | `POST` | `/admin/sneakers` | 한정판 운동화 등록 (관리자) | `{"name": "..", "brand": "..", "sizes": [260, 270], "dropAt": "..."}` | `{"message": "드롭 상품 등록 완료"}` |
 | `DELETE` | `/admin/sneakers/{id}` | 상품 삭제 (관리자) | `-` | `{"message": "삭제 완료"}` |
 
-###  7-3. 재고 선점
+###  재고 선점
 
 > **Redis 기반 원자적 감소 처리 및 동시성 제어 핵심 구간**
 
@@ -36,7 +36,7 @@
 }
 ```
 
-###  7-4. 주문 (Order)
+### 주문 (Order)
 
 | Method | Endpoint | Description | Request | Response (Success) |
 | :--- | :--- | :--- | :--- | :--- |
@@ -44,7 +44,7 @@
 | `GET` | `/orders/{orderId}` | 주문 상세 조회 | `-` | `{"orderId": 101, "productId": 1, "status": "CONFIRMED"}` |
 
 
-###  7-5. 관리자 영역 (Infra + 운영 시뮬레이션)
+### 관리자 영역 (Infra + 운영 시뮬레이션)
 
 | Method | Endpoint | Description | Request Body | Response |
 | :--- | :--- | :--- | :--- | :--- |
@@ -52,7 +52,7 @@
 | `GET` | `/admin/metrics` | 시스템 지표 요약 조회 | `-` | `{"activeUsers": 3000, "successRate": 92.1}` |
 | `GET` | `/admin/orders` | 전체 주문 조회 | `-` | `[{"orderId": 101, "status": "CONFIRMED"}]` |
 
-###  7-6. 실시간 드롭 현황 (Sneaker Drop Live)
+### 실시간 드롭 현황 (Sneaker Drop Live)
 
 | Method | Endpoint | Description | Response (Success) |
 | :--- | :--- | :--- | :--- |
