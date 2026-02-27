@@ -29,10 +29,10 @@
 
 ### 🚀 배포 & 운영 가이드
 #### Phase 1: 인프라 구축
-* __[[01. Registry 설정](https://claude.ai/chat/01%EC%A0%95)]__
-* __[[02. 모니터링 설치](https://claude.ai/chat/02-%E%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)]__
-* __[[03. ArgoCD 연동](https://claude.ai/chat/03-ArgoC8F%99)]__
-* __[[04. k6 부하 테스트](https://claude.ai/chat/04-k6-%ED%85%8C%EC%8A%A4%ED%8A%B8)]__
+* __[[01. Registry 설정](https://github.com/msp-architect-2026/kim-youngchan/wiki/01-registry-%EC%84%A4%EC%A0%95)]__
+* __[[02. 모니터링 설치](https://github.com/msp-architect-2026/kim-youngchan/wiki/02.-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)]__
+* __[[03. ArgoCD 연동](https://github.com/msp-architect-2026/kim-youngchan/wiki/03.-ArgoCD-%EC%97%B0%EB%8F%99)]__
+* __[[04. k6 부하 테스트](https://github.com/msp-architect-2026/kim-youngchan/wiki/04.-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)]__
 
 #### Phase 2: 서비스 배포
 * __[[FastAPI 앱 개발](https://claude.ai/chat/Fa0%9C%EB%B0%9C)]__
@@ -71,7 +71,8 @@
 
 #### 📌 릴리즈 노트
 * __[[v1.0.0 릴리즈](https://claude.ai/chat/v1.0.0-%EB%A6%B4%EB%A6%AC%EC%A6%88)]__
-* __[[Known Issues](https://claude.ai/chat/Known-Issues)]__
+* __[[Known Issues](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8
+Known Issues https://github.com/msp-architect-2026/kim-youngchan/wiki/Known-Issues)]__
 
 #### 🙋 회의록 & 멘토링
 * __[[멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)]__
