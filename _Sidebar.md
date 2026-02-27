@@ -75,10 +75,11 @@
 * __[[v1.0.0 릴리즈](https://claude.ai/chat/v1.0.0-%EB%A6%B4%EB%A6%AC%EC%A6%88)]__
 * __[[Known Issues](https://claude.ai/chat/Known-Issues)]__
 
-#### 🙋 회의록
-* __[[Sprint Planning](https://claude.ai/chat/Sprint-Planning)]__
-* __[[Weekly Sync](https://claude.ai/chat/Weekly-Sync)]__
+#### 🙋 회의록 & 멘토링
+* __[[멘토링](https://claude.ai/chat/Sprint-Planning)]__
 
+#### 🏃 Sprint
+*__[[Sprint Planning](https://claude.ai/chat/Sprint-Planning)]__
 ---
 
 ### 📚 참고 자료
