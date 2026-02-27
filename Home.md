@@ -156,14 +156,14 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 
 ### 🏗 아키텍처
 1. [[전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](전체-아키텍처) - 쿠버네티스 인프라 다이어그램
-2. [[서비스 흐름도](https://claude.ai/chat/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)](서비스-흐름도) - 요청 처리 흐름
-3. [[재고 동시성 제어](https://claude.ai/chat/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)](재고-동시성-제어) - Redis Lua Script 설계
+2. [[서비스 흐름도](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)](서비스-흐름도) - 요청 처리 흐름
+3. [[재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)](재고-동시성-제어) - Redis Lua Script 설계
 
 ### 🚀 배포
 1. [[01. Registry 설정](https://github.com/msp-architect-2026/kim-youngchan/wiki/01-registry-%EC%84%A4%EC%A0%95)](01-Registry-설정)
-2. [[02. 모니터링 설치](https://claude.ai/chat/02-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
-3. [[03. ArgoCD 연동](https://claude.ai/chat/03-ArgoCD-%EC%97%B0%EB%8F%99)](03-ArgoCD-연동)
-4. [[04. k6 부하 테스트](https://claude.ai/chat/04-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)](04-k6-부하-테스트)
+2. [[02. 모니터링 설치](https://github.com/msp-architect-2026/kim-youngchan/wiki/02.-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
+3. [[03. ArgoCD 연동](https://github.com/msp-architect-2026/kim-youngchan/wiki/03.-ArgoCD-%EC%97%B0%EB%8F%99)](03-ArgoCD-연동)
+4. [[04. k6 부하 테스트](https://github.com/msp-architect-2026/kim-youngchan/wiki/04.-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)](04-k6-부하-테스트)
 
 ### 🛠 기술 문서
 1. [[API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](API-명세서) - 엔드포인트
