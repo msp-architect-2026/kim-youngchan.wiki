@@ -105,7 +105,7 @@ kubectl create secret docker-registry gitlab-registry \
   --docker-password=your-token \
   -n dropx
 ```
-📖 자세한 내용: [[01. Registry 설정](https://claude.ai/chat/01-Registry-%EC%84%A4%EC%A0%95)](01-Registry-설정)
+📖 자세한 내용: [[01. Registry 설정](https://01-Registry-%EC%84%A4%EC%A0%95)]
 
 ### 3️⃣ 모니터링 설치
 ```bash
@@ -115,7 +115,7 @@ helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack \
   -n monitoring --create-namespace \
   -f monitoring/prometheus-values.yaml
 ```
-📖 자세한 내용: [[02. 모니터링 설치](https://claude.ai/chat/02-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
+📖 자세한 내용: [[02. 모니터링 설치](https://claA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
 
 ### 4️⃣ 매니페스트 적용
 ```bash
@@ -131,7 +131,7 @@ kubectl apply -f redis/redis.yaml
 # MySQL 준비 대기
 kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 ```
-📖 자세한 내용: [[매니페스트 적용 순서](https://claude.ai/chat/%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%88%9C%EC%84%9C)](매니페스트-적용-순서)
+📖 자세한 내용: [[매니페스트 적용 순서](https:%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%88%9C%EC%84%9C)](매니페스트-적용-순서)
 
 ---
 
