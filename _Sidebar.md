@@ -4,56 +4,56 @@
 * __📄 [[프로젝트 개요](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)]__
 * __🧱 [[기술 스택](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)]__
 * __⚙️ [[설치 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)]__
-* __🎯 [[프로젝트 목표](https://claude.ai/chat/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EB%AA%A9%ED%91%9C)]__
+* __🎯 [[프로젝트 목표](https://claude.ai/chat/%EDAA%A9%ED%91%9C)]__
 
 ---
 
 ### 🏗 아키텍처 & 설계
 * __📐 [[전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)]__
-* __🔄 [[서비스 흐름도](https://claude.ai/chat/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)]__
-* __⚡ [[재고 동시성 제어](https://claude.ai/chat/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)]__
-* __📦 [[리소스 예산 계획](https://claude.ai/chat/%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%98%88%EC%82%B0-%EA%B3%84%ED%9A%8D)]__
+* __🔄 [[서비스 흐름도](https://claude.ai/chat/%EC%84%9C%E90%EB%A6%84%EB%8F%84)]__
+* __⚡ [[재고 동시성 제어](https://claude.ai/chat/%EC%9E%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)]__
+* __📦 [[리소스 예산 계획](https://claude.ai/chat/%EB%A6%AC%EC%86%EC%82%B0-%EA%B3%84%ED%9A%8D)]__
 * __🗂 [[디렉토리 구조](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)]__
 
 ---
 
 ### 🛠 기술 문서
-* __🧾 [[API 명세서](https://claude.ai/chat/API-%EB%AA%85%EC%84%B8%EC%84%9C)]__
-* __📊 [[ERD 및 데이터 모델](https://claude.ai/chat/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)]__
+* __🧾 [[API 명세서](https://claude.ai/ch5%EC%84%B8%EC%84%9C)]__
+* __📊 [[ERD 및 데이터 모델](https://claude.B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)]__
 * __🔧 [[MySQL DDL](https://claude.ai/chat/MySQL-DDL)](MySQL-DDL)__
 * __📝 [[Redis Lua Script](https://claude.ai/chat/Redis-Lua-Script)]__
-* __🔐 [[JWT 인증 구현](https://claude.ai/chat/JWT-%EC%9D%B8%EC%A6%9D-%EA%B5%AC%ED%98%84)]__
-* __🔨 [[트러블슈팅](https://claude.ai/chat/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)]__
+* __🔐 [[JWT 인증 구현](https://claude.aiA6%9D-%EA%B5%AC%ED%98%84)]__
+* __🔨 [[트러블슈팅](https://claude.ai/chat/EB%B8%94%EC%8A%88%ED%8C%85)]__
 
 ---
 
 ### 🚀 배포 & 운영 가이드
 #### Phase 1: 인프라 구축
-* __[[01. Registry 설정](https://claude.ai/chat/01-Registry-%EC%84%A4%EC%A0%95)]__
-* __[[02. 모니터링 설치](https://claude.ai/chat/02-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)]__
-* __[[03. ArgoCD 연동](https://claude.ai/chat/03-ArgoCD-%EC%97%B0%EB%8F%99)]__
-* __[[04. k6 부하 테스트](https://claude.ai/chat/04-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)]__
+* __[[01. Registry 설정](https://claude.ai/chat/01%EC%A0%95)]__
+* __[[02. 모니터링 설치](https://claude.ai/chat/02-%E%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)]__
+* __[[03. ArgoCD 연동](https://claude.ai/chat/03-ArgoC8F%99)]__
+* __[[04. k6 부하 테스트](https://claude.ai/chat/04-k6-%ED%85%8C%EC%8A%A4%ED%8A%B8)]__
 
 #### Phase 2: 서비스 배포
-* __[[FastAPI 앱 개발](https://claude.ai/chat/FastAPI-%EC%95%B1-%EA%B0%9C%EB%B0%9C)]__
-* __[[Docker 이미지 빌드](https://claude.ai/chat/Docker-%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B9%8C%EB%93%9C)]__
-* __[[GitLab CI 파이프라인](https://claude.ai/chat/GitLab-CI-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8)]__
-* __[[매니페스트 적용 순서](https://claude.ai/chat/%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%88%9C%EC%84%9C)]__
+* __[[FastAPI 앱 개발](https://claude.ai/chat/Fa0%9C%EB%B0%9C)]__
+* __[[Docker 이미지 빌드](https://claude.ai/chat/DockB9%8C%EB%93%9C)]__
+* __[[GitLab CI 파이프라인](https://claude.ai/chat/GitLabED%94%84%EB%9D%BC%EC%9D%B8)]__
+* __[[매니페스트 적용 순서](https://claude.ai/chat/%EB%A7%A4%EB%8B0%81%EC%9A%A9-%EC%88%9C%EC%84%9C)]__
 
 #### 운영
-* __[[HPA 운영 가이드](https://claude.ai/chat/HPA-%EC%9A%B4%EC%98%81-%EA%B0%80%EC%9D%B4%EB%93%9C)]__
-* __[[백업 및 복구](https://claude.ai/chat/%EB%B0%B1%EC%97%85-%EB%B0%8F-%EB%B3%B5%EA%B5%AC)]__
-* __[[롤백 전략](https://claude.ai/chat/%EB%A1%A4%EB%B0%B1-%EC%A0%84%EB%9E%B5)]__
+* __[[HPA 운영 가이드](https://claude.ai/chat/HPA-%E80%EC%9D%B4%EB%93%9C)]__
+* __[[백업 및 복구](https://claude.ai/chat/%EB%%EB%B3%B5%EA%B5%AC)]__
+* __[[롤백 전략](https://claude.ai/chat/%EBB%9E%B5)]__
 
 ---
 
 ### 📊 모니터링 & 테스트
-* __📈 [[Prometheus 메트릭 가이드](https://claude.ai/chat/Prometheus-%EB%A9%94%ED%8A%B8%EB%A6%AD-%EA%B0%80%EC%9D%B4%EB%93%9C)]__
-* __📊 [[Grafana 대시보드](https://claude.ai/chat/Grafana-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)]__
-* __🚨 [[Alert 정책](https://claude.ai/chat/Alert-%EC%A0%95%EC%B1%85)]__
-* __🔥 [[k6 시나리오 설계](https://claude.ai/chat/k6-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EA%B3%84)]__
-* __✅ [[성능 목표 검증](https://claude.ai/chat/%EC%84%B1%EB%8A%A5-%EB%AA%A9%ED%91%9C-%EA%B2%80%EC%A6%9D)]__
-* __🧪 [[재고 정합성 검증](https://claude.ai/chat/%EC%9E%AC%EA%B3%A0-%EC%A0%95%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D)]__
+* __📈 [[Prometheus 메트릭 가이드](https://claude.ai/chat/Prometheus-%%AD-%EA%B0%80%EC%9D%B4%EB%93%9C)]__
+* __📊 [[Grafana 대시보드](https://claude.ai/chat/Grafana-%EB%B3%B4%EB%93%9C)]__
+* __🚨 [[Alert 정책](https://claude.ai/chat/A0%95%EC%B1%85)]__
+* __🔥 [[k6 시나리오 설계](https://claude.ai/chat/k6-6%AC%EC%98%A4-%EC%84%A4%EA%B3%84)]__
+* __✅ [[성능 목표 검증](https://claude.ai/chat/%EA9%ED%91%9C-%EA%B2%80%EC%A6%9D)]__
+* __🧪 [[재고 정합성 검증](https://claude.ai/chat/%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D)]__
 
 ---
 
@@ -68,8 +68,6 @@
 ### 📝 개발 일지 & 회고
 #### 📅 Phase별 회고
 * __[[Phase 1 회고](https://claude.ai/chat/Phase-1-%ED%9A%8C%EA%B3%A0)]__
-* __[[Phase 2 회고](https://claude.ai/chat/Phase-2-%ED%9A%8C%EA%B3%A0)]__
-* __[[Phase 3 회고](https://claude.ai/chat/Phase-3-%ED%9A%8C%EA%B3%A0)]__
 
 #### 📌 릴리즈 노트
 * __[[v1.0.0 릴리즈](https://claude.ai/chat/v1.0.0-%EB%A6%B4%EB%A6%AC%EC%A6%88)]__
@@ -79,7 +77,7 @@
 * __[[멘토링](https://claude.ai/chat/Sprint-Planning)]__
 
 #### 🏃 Sprint
-*__[[Sprint Planning](https://claude.ai/chat/Sprint-Planning)]__
+
 ---
 
 ### 📚 참고 자료
