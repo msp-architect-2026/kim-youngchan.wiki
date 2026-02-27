@@ -166,8 +166,8 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 4. [[04. k6 부하 테스트](https://claude.ai/chat/04-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)](04-k6-부하-테스트)
 
 ### 🛠 기술 문서
-1. [[API 명세서](https://claude.ai/chat/API-%EB%AA%85%EC%84%B8%EC%84%9C)](API-명세서) - REST API 엔드포인트
-2. [[ERD 및 데이터 모델](https://claude.ai/chat/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)](ERD-및-데이터-모델) - MySQL 스키마
+1. [[API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](API-명세서) - 엔드포인트
+2. [[ERD 및 데이터 모델](https://claude.ai/chat/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8)](ERD-및-데이터-모델) - DB 모델링
 3. [[트러블슈팅](https://claude.ai/chat/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](트러블슈팅) - 자주 발생하는 문제 해결
 
 ---
