@@ -74,7 +74,7 @@
 * __[[Known Issues](https://claude.ai/chat/Known-Issues)]__
 
 #### 🙋 회의록 & 멘토링
-* __[[멘토링](https://claude.ai/chat/Sprint-Planning)]__
+* __[[멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)]__
 
 #### 🏃 Sprint
 
