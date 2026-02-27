@@ -13,7 +13,7 @@
 * __🔄 [[서비스 흐름도](https://claude.ai/chat/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)]__
 * __⚡ [[재고 동시성 제어](https://claude.ai/chat/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)]__
 * __📦 [[리소스 예산 계획](https://claude.ai/chat/%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%98%88%EC%82%B0-%EA%B3%84%ED%9A%8D)]__
-* __🗂 [[디렉토리 구조](https://claude.ai/chat/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)]__
+* __🗂 [[디렉토리 구조](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC-%EA%B5%AC%EC%A1%B0)]__
 
 ---
 
