@@ -4,85 +4,24 @@
 <blockquote>
 <p><strong>한정판 운동화 드롭 상황에서 동시성 충돌을 방지하고 재고 음수 없이 주문을 처리하는 Kubernetes + GitOps 기반 초고트래픽 주문 인프라</strong></p>
 </blockquote>
-<p><a href="https://k3s.io/"><img src="https://img.shields.io/badge/K3s-v1.34.4-FFC61C?style=flat-square&amp;logo=kubernetes&amp;logoColor=black" alt="k3s"></a>
-<a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&amp;logo=FastAPI&amp;logoColor=white" alt="FastAPI"></a>
-<a href="https://redis.io/"><img src="https://img.shields.io/badge/Redis-7.2-DC382D?style=flat-square&amp;logo=Redis&amp;logoColor=white" alt="Redis"></a>
-<a href="https://argo-cd.readthedocs.io/"><img src="https://img.shields.io/badge/ArgoCD-2.10+-EF7B4D?style=flat-square&amp;logo=Argo&amp;logoColor=white" alt="ArgoCD"></a></p>
+<p>
 <hr>
 <h2>📌 프로젝트 핵심 가치</h2>
 <h3>🎯 해결하고자 하는 문제</h3>
 <p>한정판 운동화 드롭 시나리오에서 <strong>수천 명의 사용자가 동시에 주문</strong>할 때:</p>
 <ul>
-<li>❌ 재고가 음수로 떨어지는 문제</li>
-<li>❌ Race Condition으로 인한 중복 주문</li>
-<li>❌ 높은 응답 시간 (p95 &gt; 1초)</li>
-<li>❌ Pod 장애 시 서비스 중단</li>
+<li> 재고가 음수로 떨어지는 문제</li>
+<li> Race Condition으로 인한 중복 주문</li>
+<li> 높은 응답 시간 (p95 &gt; 1초)</li>
+<li> Pod 장애 시 서비스 중단</li>
 </ul>
-<h3>✅ 우리의 솔루션</h3>
+<h3>✅ 해결방안 </h3>
 <ul>
-<li>✅ <strong>Redis Lua Script Atomic 연산</strong>으로 재고 정합성 보장</li>
-<li>✅ **HPA (Horizontal Pod Autoscaler)**로 트래픽 급증 대응</li>
-<li>✅ **PDB (Pod Disruption Budget)**로 고가용성 확보</li>
-<li>✅ <strong>Prometheus + Grafana</strong>로 실시간 메트릭 모니터링</li>
+<li> <strong>Redis Lua Script Atomic 연산</strong>으로 재고 정합성 보장</li>
+<li> **HPA (Horizontal Pod Autoscaler)**로 트래픽 급증 대응</li>
+<li> **PDB (Pod Disruption Budget)**로 고가용성 확보</li>
+<li> <strong>Prometheus + Grafana</strong>로 실시간 메트릭 모니터링</li>
 </ul>
-<hr>
-<h2>🧭 프로젝트 방향성</h2>
-<pre><code class="language-mermaid">graph LR
-    A[Phase 1&lt;br/&gt;인프라 구축] --&gt; B[Phase 2&lt;br/&gt;데이터 계층]
-    B --&gt; C[Phase 3&lt;br/&gt;앱 개발]
-    C --&gt; D[Phase 4&lt;br/&gt;GitOps]
-    D --&gt; E[Phase 5&lt;br/&gt;모니터링]
-    E --&gt; F[Phase 6&lt;br/&gt;부하 테스트]
-    
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style C fill:#ffe1f5
-    style D fill:#f5e1ff
-    style E fill:#e1ffe1
-    style F fill:#ffe1e1
-</code></pre>
-
-Phase | 목표 | 상태
--- | -- | --
-Phase 1 | k3s 클러스터 + MetalLB + Registry 설정 | ✅ 완료
-Phase 2 | MySQL + Redis StatefulSet 배포 | 🚧 진행 중
-Phase 3 | FastAPI 마이크로서비스 개발 | 📝 예정
-Phase 4 | GitLab CI + ArgoCD GitOps | 📝 예정
-Phase 5 | Prometheus + Grafana 구성 | 📝 예정
-Phase 6 | k6 부하 테스트 (5,000 VU) | 📝 예정
-
-
-<hr>
-&lt;div align="center"&gt;
-<p><strong>⭐ 이 프로젝트가 도움이 되셨다면 Star를 눌러주세요!</strong></p>
-<p>Made with ❤️ by DropX Team</p>
-&lt;/div&gt;</body></html><!--EndFragment-->
-</body>
-</html># 🚀 DropX Infrastructure Wiki
-
-> **한정판 운동화 드롭 상황에서 동시성 충돌을 방지하고 재고 음수 없이 주문을 처리하는 Kubernetes + GitOps 기반 초고트래픽 주문 인프라**
-
-[![k3s](https://img.shields.io/badge/K3s-v1.34.4-FFC61C?style=flat-square&logo=kubernetes&logoColor=black)](https://k3s.io/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=flat-square&logo=FastAPI&logoColor=white)](https://fastapi.tiangolo.com/)
-[![Redis](https://img.shields.io/badge/Redis-7.2-DC382D?style=flat-square&logo=Redis&logoColor=white)](https://redis.io/)
-[![ArgoCD](https://img.shields.io/badge/ArgoCD-2.10+-EF7B4D?style=flat-square&logo=Argo&logoColor=white)](https://argo-cd.readthedocs.io/)
-
----
-
-## 📌 프로젝트 핵심 가치
-
-### 🎯 해결하고자 하는 문제
-한정판 운동화 드롭 시나리오에서 **수천 명의 사용자가 동시에 주문**할 때:
-- ❌ 재고가 음수로 떨어지는 문제
-- ❌ Race Condition으로 인한 중복 주문
-- ❌ 높은 응답 시간 (p95 > 1초)
-- ❌ Pod 장애 시 서비스 중단
-
-### ✅ 우리의 솔루션
-- ✅ **Redis Lua Script Atomic 연산**으로 재고 정합성 보장
-- ✅ **HPA (Horizontal Pod Autoscaler)**로 트래픽 급증 대응
-- ✅ **PDB (Pod Disruption Budget)**로 고가용성 확보
-- ✅ **Prometheus + Grafana**로 실시간 메트릭 모니터링
 
 ---
 
@@ -107,15 +46,15 @@ graph LR
 | Phase | 목표 | 상태 |
 |-------|------|------|
 | **Phase 1** | k3s 클러스터 + MetalLB + Registry 설정 | ✅ 완료 |
-| **Phase 2** | MySQL + Redis StatefulSet 배포 | 🚧 진행 중 |
-| **Phase 3** | FastAPI 마이크로서비스 개발 | 📝 예정 |
-| **Phase 4** | GitLab CI + ArgoCD GitOps | 📝 예정 |
-| **Phase 5** | Prometheus + Grafana 구성 | 📝 예정 |
-| **Phase 6** | k6 부하 테스트 (5,000 VU) | 📝 예정 |
+| **Phase 2** | MySQL + Redis StatefulSet 배포 | 진행 중 |
+| **Phase 3** | FastAPI 마이크로서비스 개발 |  예정 |
+| **Phase 4** | GitLab CI + ArgoCD GitOps |  예정 |
+| **Phase 5** | Prometheus + Grafana 구성 |  예정 |
+| **Phase 6** | k6 부하 테스트 (5,000 VU) |  예정 |
 
 ---
 
-## 📐 인프라 환경
+## 인프라 환경
 
 ### 🖥️ 하드웨어 스펙
 ```
@@ -236,28 +175,15 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 ## 🎯 성과 지표
 
 ### 🏆 달성 목표
-- [ ] k3s 단일 노드 클러스터 구축
-- [ ] MySQL + Redis StatefulSet 배포
-- [ ] FastAPI 마이크로서비스 3개 개발
-- [ ] GitLab CI/CD 파이프라인 구축
-- [ ] ArgoCD GitOps 연동
-- [ ] Prometheus + Grafana 모니터링
-- [ ] k6 부하 테스트 p95 ≤ 200ms 달성
-- [ ] 재고 음수 0건 검증
-- [ ] Pod 장애 내성 확인
-
----
-
-## 📞 기여 및 문의
-
-### 🐛 이슈 제기
-문제를 발견하셨나요? [[GitHub Issues](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)에 등록해주세요.
-
-### 💬 질문 및 토론
-기술적 질문은 [[Discussions](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크)에서 나눠주세요.
-
-### 📝 문서 개선
-문서 오타나 개선 사항은 Pull Request를 보내주세요!
+- k3s 단일 노드 클러스터 구축
+- MySQL + Redis StatefulSet 배포
+- FastAPI 마이크로서비스 3개 개발
+- GitLab CI/CD 파이프라인 구축
+- ArgoCD GitOps 연동
+- Prometheus + Grafana 모니터링
+- k6 부하 테스트 p95 ≤ 200ms 달성
+- 재고 음수 0건 검증
+- Pod 장애 내성 확인
 
 ---
 
@@ -274,10 +200,6 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 
 ---
 
-<div align="center">
 
-**⭐ 이 프로젝트가 도움이 되셨다면 Star를 눌러주세요!**
-
-Made with ❤️ by DropX Team
 
 </div>
