@@ -151,7 +151,7 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 
 ### 📖 시작하기
 1. [[프로젝트 개요](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)](프로젝트-개요) - 왜 이 프로젝트를 시작했는가?
-2. [[기술 스택](https://claude.ai/chat/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](기술-스택) - 왜 이 기술들을 선택했는가?
+2. [[기술 스택](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](기술-스택) - 왜 이 기술들을 선택했는가?
 3. [[설치 가이드](https://claude.ai/chat/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)](설치-가이드) - 처음부터 끝까지 단계별 가이드
 
 ### 🏗 아키텍처
