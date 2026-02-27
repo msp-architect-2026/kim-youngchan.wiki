@@ -81,9 +81,3 @@ Known Issues https://github.com/msp-architect-2026/kim-youngchan/wiki/Known-Issu
 
 ---
 
-### 📚 참고 자료
-* __[[k3s 공식 문서](https://docs.k3s.io/)](https://docs.k3s.io/)__
-* __[[ArgoCD 공식 문서](https://argo-cd.readthedocs.io/)](https://argo-cd.readthedocs.io/)__
-* __[[Prometheus Operator](https://prometheus-operator.dev/)](https://prometheus-operator.dev/)__
-* __[[k6 가이드](https://k6.io/docs/)](https://k6.io/docs/)__
-* __[[FastAPI 문서](https://fastapi.tiangolo.com/)](https://fastapi.tiangolo.com/)__
