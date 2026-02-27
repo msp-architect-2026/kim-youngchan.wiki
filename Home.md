@@ -1,393 +1,440 @@
-# 🚀 DropX
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1> 🚀 DropX Infrastructure Wiki</h1>
+<p>이 위키는 <strong>한정판 운동화 드롭 상황에서 동시성 충돌을 방지하고 재고 음수 없이 주문을 처리하는 Kubernetes + GitOps 기반 초고트래픽 주문 인프라</strong>의 전반적인 구성요소를 문서화한 공간입니다.</p>
+<p>각 항목은 실무 적용을 전제로 설계되었으며, 실제 구성 시 참고 가능한 정책, 구성 예시, 도구 기준, 시나리오 등을 포함합니다.</p>
+<hr>
+<h2>🧭 프로젝트 방향성</h2>
+<ul>
+<li><strong>Phase 1 (기초)</strong>: k3s 단일 노드 클러스터 구축 + 매니페스트 기반 수동 배포</li>
+<li><strong>Phase 2 (자동화)</strong>: GitLab CI/CD 파이프라인 구축 + ArgoCD GitOps 연동</li>
+<li><strong>Phase 3 (검증)</strong>: k6 부하 테스트로 p95 ≤ 200ms, 재고 음수 0건 달성</li>
+<li><strong>Phase 4 (고도화)</strong>: Rate Limiting, Waiting Room, Distributed Tracing 추가</li>
+<li><strong>장기 목표</strong>: 5,000 동시 사용자 + Pod 장애 내성 + 실시간 메트릭 모니터링 환경 구축</li>
+</ul>
+<hr>
+<h2>🧱 단계별 설계 문서</h2>
+<h3>💥 Phase 1: 인프라 기반 구축</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">k3s 클러스터 구성</a> - 단일 VM에 k3s 설치 및 MetalLB 설정</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Registry 설정</a> - HTTP GitLab Registry 연동 및 imagePullSecret 구성</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Storage 전략</a> - local-path provisioner 활용 및 PVC 설계</li>
+</ul>
+<h3>🐳 Phase 2: 데이터 계층 구축</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">MySQL StatefulSet 설계</a> - 영속성 계층, 주문 데이터 저장</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Redis StatefulSet 설계</a> - 재고 선점, Lua Script 기반 Atomic 연산</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">DDL 및 초기 데이터 세팅</a> - 스키마 설계 및 초기 재고 투입</li>
+</ul>
+<h3>⚡ Phase 3: 마이크로서비스 개발</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">FastAPI 아키텍처</a> - auth, product, order 서비스 설계</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">JWT 인증 구현</a> - 최소 payload(sub, role, exp) 전략</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">주문 처리 로직</a> - Redis Lua Script로 재고 차감 및 동시성 제어</li>
+</ul>
+<h3>🚀 Phase 4: CI/CD 및 GitOps</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">GitLab CI 파이프라인</a> - 이미지 빌드 및 Registry push 자동화</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">ArgoCD 연동</a> - Git 기반 선언적 배포 및 자동 동기화</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Helm Chart 구성</a> - 환경별 values 분리 및 버전 관리</li>
+</ul>
+<h3>📊 Phase 5: Observability</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Prometheus 구성</a> - kube-prometheus-stack 설치 및 메트릭 수집</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Grafana 대시보드</a> - 실시간 KPI 시각화 (재고, 주문, 레이턴시)</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Alertmanager 설정</a> - Pod OOM, CPU Throttling 알림</li>
+</ul>
+<h3>🔥 Phase 6: 부하 테스트</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">k6 시나리오 설계</a> - 5,000 VU 램프업 시나리오</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">성능 목표 검증</a> - p95 ≤ 200ms 달성 확인</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">재고 정합성 검증</a> - 음수 재고 0건 확인 스크립트</li>
+</ul>
+<hr>
+<h2>📐 01. 아키텍처 개요</h2>
+<h3>인프라 환경</h3>
+<ul>
+<li><strong>Orchestration</strong>: k3s v1.34.4+k3s1 (단일 노드)</li>
+<li><strong>VM 스펙</strong>: 2 vCPU (i7-11700), 12GB RAM, 110GB SSD</li>
+<li><strong>Network</strong>: MetalLB (192.168.10.230-235), Bridge enp0s8</li>
+<li><strong>Storage</strong>: local-path provisioner (rancher.io)</li>
+</ul>
+<h3>서비스 구성</h3>
+<pre><code>[외부 PC #2 - k6 부하 테스트]
+         ↓
+[192.168.10.230 - Nginx Ingress]
+         ↓
+┌────────────────────────────────┐
+│   Kubernetes Cluster (k3s)     │
+│                                │
+│  ┌─────────────────────────┐  │
+│  │  auth-service (JWT)     │  │
+│  │  product-service (조회) │  │
+│  │  order-service (HPA 5)  │  │
+│  └─────────────────────────┘  │
+│            ↓                   │
+│  ┌─────────────────────────┐  │
+│  │  Redis (재고 선점)      │  │
+│  │  MySQL (주문 저장)      │  │
+│  └─────────────────────────┘  │
+│                                │
+│  ┌─────────────────────────┐  │
+│  │  Prometheus + Grafana   │  │
+│  └─────────────────────────┘  │
+└────────────────────────────────┘
+         ↓
+[GitLab (192.168.10.100) - CI/CD + Registry]
+</code></pre>
+<h3>핵심 설계 원칙</h3>
+<ol>
+<li><strong>재고 정합성</strong>: Redis Lua Script Atomic 연산으로 Race Condition 방지</li>
+<li><strong>고가용성</strong>: HPA (2-5 replicas) + PDB로 Pod 장애 대응</li>
+<li><strong>관찰 가능성</strong>: Prometheus 메트릭 + Grafana 실시간 대시보드</li>
+<li><strong>선언적 배포</strong>: ArgoCD GitOps로 Git 기반 배포 자동화</li>
+</ol>
+<hr>
+<h2>🧪 02. 환경 구성</h2>
 
-> **"대량의 동시 접속자가 100개의 한정판 상품을 구매하는 순간, 재고의 음수 없이 데이터 정합성을 보장하는 Kubernetes 기반 GitOps 주문 인프라 플랫폼"**
+환경 | 목적 | 특징
+-- | -- | --
+Dev | 개발 | 단일 replica, 빠른 배포 테스트
+Prod | 운영 | HPA 활성화, 재고 정합성 검증
 
-본 시스템은 한정판 재고 판매 시나리오를 기반으로 **Redis Atomic 연산**을 통해 재고 정합성을 보장하고, **Kubernetes HPA 및 Pod 장애 상황**에서도 서비스 가용성과 성공률을 유지하는 것을 목표로 합니다.
+
+<h3>장애 시나리오</h3>
+<ol>
+<li><strong>Pod OOMKilled</strong>: HPA가 자동 스케일링, PDB로 최소 replica 보장</li>
+<li><strong>MySQL 다운</strong>: StatefulSet 자동 재시작, PVC로 데이터 유지</li>
+<li><strong>Redis 메모리 부족</strong>: 재고 초기화 CronJob 실행</li>
+<li><strong>노드 장애</strong>: 단일 노드 환경으로 수동 복구 (추후 멀티 노드 확장)</li>
+</ol>
+<hr>
+<h2>📎 참고 문서</h2>
+<ul>
+<li><a href="https://docs.k3s.io/">k3s 공식 문서</a></li>
+<li><a href="https://argo-cd.readthedocs.io/">ArgoCD 공식 문서</a></li>
+<li><a href="https://prometheus-operator.dev/">Prometheus Operator</a></li>
+<li><a href="https://k6.io/docs/">k6 부하 테스트 가이드</a></li>
+<li><a href="https://fastapi.tiangolo.com/">FastAPI 공식 문서</a></li>
+<li><a href="https://redis.io/docs/manual/programmability/eval-intro/">Redis Lua Scripting</a></li>
+</ul>
+<hr>
+<h2>📚 Wiki 페이지 목록</h2>
+<h3>🛠 기술 문서</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">API 명세</a> - REST API 엔드포인트 및 Request/Response</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">ERD 및 데이터 모델</a> - MySQL 스키마 설계</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">환경 설정 가이드</a> - k3s 설치부터 ArgoCD 연동까지</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">트러블슈팅</a> - 자주 발생하는 문제 및 해결 방법</li>
+</ul>
+<h3>🏗 아키텍처 문서</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">전체 아키텍처</a> - 쿠버네티스 인프라 다이어그램</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">서비스 흐름도</a> - 요청 처리 흐름</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">재고 동시성 제어</a> - Redis Lua Script 설계</li>
+</ul>
+<h3>🚀 배포 가이드</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">01. Registry 설정</a> - GitLab Registry HTTP 연동</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">02. 모니터링 설치</a> - Prometheus + Grafana</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">03. ArgoCD 연동</a> - GitOps 구성</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">04. k6 부하 테스트</a> - 성능 검증</li>
+</ul>
+<h3>📊 운영 문서</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">HPA 운영 가이드</a> - 오토스케일링 정책</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">백업 및 복구</a> - 데이터 백업 전략</li>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">메트릭 수집 가이드</a> - Prometheus 메트릭 정의</li>
+</ul>
+<h3>🙋 회고 및 피드백</h3>
+<ul>
+<li><a href="https://claude.ai/chat/%EB%A7%81%ED%81%AC">Sprint 회고</a> - 단계별 진행 상황 및 개선 사항</li>
+</ul></body></html><!--EndFragment-->
+</body>
+</html># ☁️ DropX Infrastructure Wiki
+
+이 위키는 **한정판 운동화 드롭 상황에서 동시성 충돌을 방지하고 재고 음수 없이 주문을 처리하는 Kubernetes + GitOps 기반 초고트래픽 주문 인프라**의 전반적인 구성요소를 문서화한 공간입니다.
+
+각 항목은 실무 적용을 전제로 설계되었으며, 실제 구성 시 참고 가능한 정책, 구성 예시, 도구 기준, 시나리오 등을 포함합니다.
 
 ---
 
-## 1️⃣ Why DropX Exists (기획 배경)
-한정판 상품 드롭(Drop) 상황에서는 일반적인 쇼핑몰 아키텍처로 감당할 수 없는 다음 문제들이 발생합니다:
-*  **순간 트래픽 폭증 (Spike Traffic)**
-*  **DB Lock 경합 및 커넥션 풀 고갈**
-*  **재고 음수 발생 (Race Condition)**
-*  **Pod 과부하 및 연쇄 장애**
-*  **배포 중 서비스 중단**
+## 🧭 프로젝트 방향성
 
-DropX는 단순한 기능 구현을 넘어, **위의 인프라/동시성 문제들을 아키텍처 관점에서 어떻게 해결하는지 증명**하기 위해 설계되었습니다.
+- **Phase 1 (기초)**: k3s 단일 노드 클러스터 구축 + 매니페스트 기반 수동 배포
+- **Phase 2 (자동화)**: GitLab CI/CD 파이프라인 구축 + ArgoCD GitOps 연동
+- **Phase 3 (검증)**: k6 부하 테스트로 p95 ≤ 200ms, 재고 음수 0건 달성
+- **Phase 4 (고도화)**: Rate Limiting, Waiting Room, Distributed Tracing 추가
+- **장기 목표**: 5,000 동시 사용자 + Pod 장애 내성 + 실시간 메트릭 모니터링 환경 구축
 
 ---
 
-## 2️⃣ Core Problem & Goals (목표 지표)
-* **동시 접속자:** 5,000 VU (Virtual Users)
-* **한정판 재고:** 100개
-* **재고 음수:** **0건**
-* **평균 응답속도:** 200ms 이하 보장
-* **장애 대응:** Pod 강제 종료 시 자동 복구 및 성공률 유지
+## 🧱 단계별 설계 문서
+
+### 💥 Phase 1: 인프라 기반 구축
+- [[k3s 클러스터 구성](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 단일 VM에 k3s 설치 및 MetalLB 설정
+- [[Registry 설정](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - HTTP GitLab Registry 연동 및 imagePullSecret 구성
+- [[Storage 전략](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - local-path provisioner 활용 및 PVC 설계
+
+### 🐳 Phase 2: 데이터 계층 구축
+- [[MySQL StatefulSet 설계](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 영속성 계층, 주문 데이터 저장
+- [[Redis StatefulSet 설계](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 재고 선점, Lua Script 기반 Atomic 연산
+- [[DDL 및 초기 데이터 세팅](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 스키마 설계 및 초기 재고 투입
+
+### ⚡ Phase 3: 마이크로서비스 개발
+- [[FastAPI 아키텍처](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - auth, product, order 서비스 설계
+- [[JWT 인증 구현](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 최소 payload(sub, role, exp) 전략
+- [[주문 처리 로직](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Redis Lua Script로 재고 차감 및 동시성 제어
+
+### 🚀 Phase 4: CI/CD 및 GitOps
+- [[GitLab CI 파이프라인](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 이미지 빌드 및 Registry push 자동화
+- [[ArgoCD 연동](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Git 기반 선언적 배포 및 자동 동기화
+- [[Helm Chart 구성](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 환경별 values 분리 및 버전 관리
+
+### 📊 Phase 5: Observability
+- [[Prometheus 구성](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - kube-prometheus-stack 설치 및 메트릭 수집
+- [[Grafana 대시보드](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 실시간 KPI 시각화 (재고, 주문, 레이턴시)
+- [[Alertmanager 설정](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Pod OOM, CPU Throttling 알림
+
+### 🔥 Phase 6: 부하 테스트
+- [[k6 시나리오 설계](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 5,000 VU 램프업 시나리오
+- [[성능 목표 검증](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - p95 ≤ 200ms 달성 확인
+- [[재고 정합성 검증](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 음수 재고 0건 확인 스크립트
 
 ---
 
-## 3️⃣ 핵심 해결 전략 (Core Strategies)
+## 📐 01. 아키텍처 개요
 
-### 3-1. 재고 정합성 보장 (Data Integrity)
-* **문제:** 동시에 5,000명이 `UPDATE stock = stock - 1`을 요청하면 Race Condition이 발생하여 재고가 음수가 됨.
-* **해결 방식: Redis Atomic 연산 + Lua Script**
-  1. Redis에서 재고 `DECR` (원자적 처리)
-  2. 성공(0 이상)한 요청만 MySQL Insert (비동기/배치)
-  3. 실패(음수)한 요청은 즉시 품절 반환 및 `INCR` 복구
-  * **효과:** DB Lock 최소화, 초저지연 처리, 재고 음수 0 보장.
+### 인프라 환경
+- **Orchestration**: k3s v1.34.4+k3s1 (단일 노드)
+- **VM 스펙**: 2 vCPU (i7-11700), 12GB RAM, 110GB SSD
+- **Network**: MetalLB (192.168.10.230-235), Bridge enp0s8
+- **Storage**: local-path provisioner (rancher.io)
 
-
-
-### 3-2. 트래픽 폭증 대응 (Auto Scaling)
-* **Kubernetes HPA (Horizontal Pod Autoscaler)** 적용
-* CPU 사용률 60% 초과 시 `Order Service` Pod을 1개에서 최대 5개로 자동 Scale-out.
-
-### 3-3. 장애 대응 (Self-Healing)
-* 관리자 API를 통한 **Pod 강제 종료(Kill Pod)** 테스트 환경 구축.
-* `StatefulSet` 기반 DB/Redis 영속성 복구.
-* `ReplicaSet` 기반 서비스 자동 복구 및 트래픽 재조정.
-
-### 3-4. GitOps 기반 배포 자동화
-```text
-Git Push → GitLab CI(Build) → Helm Update → ArgoCD Sync → K8s Rollout
+### 서비스 구성
 ```
-* Git이 인프라의 Source of Truth 역할을 수행.
-* 완벽한 Rollback 실습 및 선언적 배포 구현.
-
----
-
-## 4️⃣ System Architecture
-
-> 아래 이미지는 본 프로젝트의 쿠버네티스 인프라 아키텍처입니다.
-
-<img width="2106" height="1794" alt="쿠버네티스 아키텍처 drawio" src="https://github.com/user-attachments/assets/e1a9f3b2-b558-40d6-8928-10a430ba93cb" />
-
----
-
->아래 이미지는 본 프로젝트 아키텍처 흐름을 쉽게 파악하기 위한 이미지입니다.
-
-<img width="2112" height="1578" alt="서비스 흐름도 drawio" src="https://github.com/user-attachments/assets/fe8c1517-f03d-42d8-b617-66bd07c72f92" />
-
----
-
-##  5️⃣ Kubernetes Workload 설계
-
----
-
-### 📦 Workload 구성 표
-
-| 리소스 타입 | 대상 컴포넌트 | 설계 의도 |
-|------------|--------------|-----------|
-| Deployment | Auth Service | 인증 JWT 기반 HPA의 확장 대응 |
-| Deployment | Product Service | 읽기 중심 트래픽 처리 및 HPA 확장 대응 |
-| Deployment | Order Service | 고동시성 주문 처리, HPA 기반 자동 확장 |
-| StatefulSet | MySQL | 데이터 영속성 및 쓰기 일관성 보장, Redis 기반 선점 처리 이후 후단 저장 |
-| StatefulSet | Redis | 초고속 재고 처리 및 상태 복구  |
-| HPA | order Service | CPU/Memory 기준 동적 Pod 확장 |
-| ConfigMap | 공통 설정 값 | 코드와 설정 분리 (환경 변수 관리) |
-| Secret | DB, JWT Secret | 민감 정보 암호화 및 사용자 및 권한 식 |
-| PV | MySQL, Redis Storage | 영구 스토리지 제공 |
-| PVC | MySQL, Redis Claim | Pod와 스토리지 바인딩 |
-| Ingress | API Gateway | 외부 트래픽 클러스터 내부 라우팅 |
-| CronJob | Job Pod | Redis–MySQL 정합성 검증 및 주문 상태 보정 |
-| RBAC | Admin API Pod | 애플리케이션 Pod 권한 격리 및 admin kill-pod 권한 분|
-| PDB | Order Service | 자발적 Pod 축출 시 최소 가용 Pod 보장|
-#### 설계 핵심 포인트
-
-- **Stateless vs Stateful 분리**
-  - Deployment → 애플리케이션 계층
-  - StatefulSet → 데이터 계층
-
-- **확장 전략**
-  - HPA 기반 Order Service 자동 스케일
-  - Redis Atomic 연산으로 재고 정합성 보장
-
-- **구성 관리**
-  - ConfigMap / Secret로 설정 외부화
-  - GitOps 적용 시 선언형 관리 가능
-
-- **관측 가능성(Observability)**
-  - Prometheus + Grafana → 메트릭
-  - k6 → 부하 테스트
-
----
-
-##  6️⃣ Tech Stack & Why
-
-## 🛠 Tech Stack
-
-### Container & Orchestration
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **Orchestration** | ![K3s](https://img.shields.io/badge/K3s-FFC61C?style=for-the-badge&logo=kubernetes&logoColor=black) | 경량 Kubernetes 클러스터 (control + worker) |
-| **Runtime** | ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=Docker&logoColor=white) | 애플리케이션 컨테이너화 |
-
-### 데이터 스토리지
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **RDBMS** | ![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=MySQL&logoColor=white) | 영속성 계층, 주문 데이터 저장, ACID 보장 |
-| **In-Memory DB** | ![Redis](https://img.shields.io/badge/Redis-DC382D?style=for-the-badge&logo=Redis&logoColor=white) | 재고 선점, Race Condition 방지, 실시간 처리 |
-
-### 백엔드
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **Web Framework** | ![FastAPI](https://img.shields.io/badge/FastAPI-009485?style=for-the-badge&logo=FastAPI&logoColor=white) | Auth, Product, Order 서비스 |
-| **API 보안** | ![JWT](https://img.shields.io/badge/JWT-black?style=for-the-badge&logo=JSON%20web%20tokens) | 인증/권한 관리, 최소 payload(sub, role, exp) |
-
-### 프론트엔드 / UI
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **Framework** | ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=React&logoColor=black) ![Next.js](https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=Next.js&logoColor=white) | 사용자 및 관리자 화면 구현 |
-| **Styling** | ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=Tailwind-CSS&logoColor=white) | UI 컴포넌트 스타일링 |
-| **Visualization** | ![Recharts](https://img.shields.io/badge/Recharts-22b5bf?style=for-the-badge) | 실시간 메트릭/그래프 표시 |
-
-### Observability / Monitoring
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **Metrics** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | Pod / App / Redis / MySQL 모니터링 |
-| **Dashboard** | ![Grafana](https://img.shields.io/badge/Grafana-F46800?style=for-the-badge&logo=Grafana&logoColor=white) | 실시간 KPI 시각화 |
-| **Alerting** | ![Alertmanager](https://img.shields.io/badge/Alertmanager-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | 장애 / 이상 징후 알림 |
-
-### 운영 / 배포 관리
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **CI/CD** | ![GitLab](https://img.shields.io/badge/GitLab_CI-FC6D26?style=for-the-badge&logo=GitLab&logoColor=white) | Git 기반 파이프라인, Helm Chart 빌드 |
-| **Helm** | ![Helm](https://img.shields.io/badge/Helm-0F1628?style=for-the-badge&logo=Helm&logoColor=white) | 환경별 앱 배포 템플릿 |
-| **CD** | ![ArgoCD](https://img.shields.io/badge/Argo_CD-EF7B4D?style=for-the-badge&logo=Argo-CD&logoColor=white) | GitOps 기반 지속적 배포 |
-
-### 테스트 & 부하 시뮬레이션
-| 범주 | 기술 / 도구 | 역할 / 설명 |
-| :--- | :--- | :--- |
-| **Load Testing** | ![k6](https://img.shields.io/badge/k6-7D64FF?style=for-the-badge&logo=k6&logoColor=white) | 외부 PC에서 5,000 VU 시뮬레이션 |
-| **Performance** | ![Prometheus](https://img.shields.io/badge/Prometheus-E6522C?style=for-the-badge&logo=Prometheus&logoColor=white) | p95, Pod scaling, CPU/Memory 확인 |
-
-<br>
-
-### 인프라 및 모니터링
-* **Kubernetes (Bare-Metal):** MSA 운영 최적화, Self-Healing, HPA 자동 확장 (VM 3대 클러스터링)
-* **MetalLB + Nginx Ingress:** 베어메탈 환경의 L4/L7 라우팅 및 TLS 시뮬레이션
-* **GitLab CI + ArgoCD:** 선언적 배포(GitOps), Sync History 관리
-* **Helm Chart:** 환경별(Dev/Prod) `values.yaml` 관리
-* **Observability (PLG Stack):** Prometheus(메트릭), Grafana(대시보드), Alertmanager
-
-### 개발 스택 선택 이유
-
-| Component | 선택 기술 | 선택 이유 (Why?) |
-| :--- | :--- | :--- |
-| **Backend** | **Python (FastAPI)** | JVM 대비 컨테이너 초기 구동(Cold Start) 시간이 짧아 HPA 확장에 유리함. 비동기(Async) 처리와 Redis Lua Script 연동이 매우 간결함. |
-| **Frontend** | **React** | SPA 기반 사용자 구매 UI 및 WebSocket을 통한 실시간 지표 렌더링. |
-| **Database** | **MySQL 8.0** | 트랜잭션 지원, 정규화 기반 주문 데이터 영속성 보장 (StatefulSet). |
-| **Cache** | **Redis** | 메모리 기반 고속 처리, 원자적 재고 관리 (StatefulSet). |
-
----
-
-##  7️⃣ API 명세서 (v1.0 Draft)
-
-**Base URL:** `/api`
-
-###  7-1. 인증 (Auth)
-
-| Method | Endpoint | Description | Request Body | Response (Success) |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/signup` | 회원가입 | `{"email": "...", "password": "...", "name": "..."}` | `{"message": "회원가입이 완료되었습니다."}` |
-| `POST` | `/login` | 로그인 | `{"email": "...", "password": "..."}` | `{"accessToken": "...", "userId": 1, "name": "..."}` |
-| `GET` | `/me` | 내 정보 조회 | `Header: Authorization: Bearer {token}` | `{"id": 1, "email": "...", "name": "..."}` |
-
-###  7-2. 운동화 상품 (Sneaker Product)
-
-| Method | Endpoint | Description | Request Body | Response (Success) |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/sneakers` | 드롭 예정/진행 상품 목록 | `-` | `[{"id": 1, "brand": "Nike", "name": "Jordan 1", "price": 199000, "dropAt": "2024-12-25T10:00:00Z"}]` |
-| `GET` | `/sneakers/{id}` | 상품 상세 및 사이즈별 잔여 재고 | `-` | `{"id": 1, "name": "...", "sizes": [{"size": 260, "stock": 10}, {"size": 270, "stock": 45}]}` |
-| `POST` | `/admin/sneakers` | 한정판 운동화 등록 (관리자) | `{"name": "..", "brand": "..", "sizes": [260, 270], "dropAt": "..."}` | `{"message": "드롭 상품 등록 완료"}` |
-| `DELETE` | `/admin/sneakers/{id}` | 상품 삭제 (관리자) | `-` | `{"message": "삭제 완료"}` |
-
-###  7-3. 재고 선점
-
-> **Redis 기반 원자적 감소 처리 및 동시성 제어 핵심 구간**
-
-| Method | Endpoint | Description | Request Body | Response (Success) |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/orders/reserve` | 특정 사이즈 재고 선점 요청 | `{"productId": 1, "size": 270}` | `{"success": true, "token": "res_v1_abc123"}` |
-| `POST` | `/orders/confirm` | 선점 성공 후 최종 주문 확정 | `{"token": "res_v1_abc123"}` | `{"orderId": 101, "status": "CONFIRMED"}` |
-
-#### 선점 실패 시 응답
-```json
-{
-  "success": false,
-  "message": "재고가 부족합니다."
-}
+[외부 PC #2 - k6 부하 테스트]
+         ↓
+[192.168.10.230 - Nginx Ingress]
+         ↓
+┌────────────────────────────────┐
+│   Kubernetes Cluster (k3s)     │
+│                                │
+│  ┌─────────────────────────┐  │
+│  │  auth-service (JWT)     │  │
+│  │  product-service (조회) │  │
+│  │  order-service (HPA 5)  │  │
+│  └─────────────────────────┘  │
+│            ↓                   │
+│  ┌─────────────────────────┐  │
+│  │  Redis (재고 선점)      │  │
+│  │  MySQL (주문 저장)      │  │
+│  └─────────────────────────┘  │
+│                                │
+│  ┌─────────────────────────┐  │
+│  │  Prometheus + Grafana   │  │
+│  └─────────────────────────┘  │
+└────────────────────────────────┘
+         ↓
+[GitLab (192.168.10.100) - CI/CD + Registry]
 ```
 
-###  7-4. 주문 (Order)
-
-| Method | Endpoint | Description | Request | Response (Success) |
-| :--- | :--- | :--- | :--- | :--- |
-| `GET` | `/orders` | 내 주문 목록 조회 | `Header: Authorization` | `[{"orderId": 101, "productId": 1, "status": "CONFIRMED"}]` |
-| `GET` | `/orders/{orderId}` | 주문 상세 조회 | `-` | `{"orderId": 101, "productId": 1, "status": "CONFIRMED"}` |
-
-
-###  7-5. 관리자 영역 (Infra + 운영 시뮬레이션)
-
-| Method | Endpoint | Description | Request Body | Response |
-| :--- | :--- | :--- | :--- | :--- |
-| `POST` | `/admin/kill-pod` | Pod 강제 종료 시뮬레이션 | `{"podName": "app-1234"}` | `{"message": "Pod 종료 요청 완료"}` |
-| `GET` | `/admin/metrics` | 시스템 지표 요약 조회 | `-` | `{"activeUsers": 3000, "successRate": 92.1}` |
-| `GET` | `/admin/orders` | 전체 주문 조회 | `-` | `[{"orderId": 101, "status": "CONFIRMED"}]` |
-
-###  7-6. 실시간 드롭 현황 (Sneaker Drop Live)
-
-| Method | Endpoint | Description | Response (Success) |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/sneakers/{id}/stock/live` | 특정 상품의 실시간 총 잔여 재고 (Redis 직접 조회) | `{"productId": 1, "totalStock": 100, "status": "LIVE"}` |
-| `GET` | `/admin/sneakers/{id}/metrics` | 드롭 진행 중 사이즈별 판매 속도/경쟁률 | `{"260": {"sold": 10, "waiting": 150}, "270": {"sold": 45, "waiting": 1200}}` |
-
-
-### 🛡️ 인증 / 권한 정책
-* **일반 API:** 로그인 사용자 전용 (`Bearer Token` 필요)
-* **`/api/admin/*`:** `ADMIN` Role 권한 필요
-* **`kill-pod` API:** Kubernetes RBAC 연동 및 인프라 관리자 권한 필수
+### 핵심 설계 원칙
+1. **재고 정합성**: Redis Lua Script Atomic 연산으로 Race Condition 방지
+2. **고가용성**: HPA (2-5 replicas) + PDB로 Pod 장애 대응
+3. **관찰 가능성**: Prometheus 메트릭 + Grafana 실시간 대시보드
+4. **선언적 배포**: ArgoCD GitOps로 Git 기반 배포 자동화
 
 ---
 
-## 8️⃣ Observability Stack (관측성)
-단순한 로그 확인을 넘어 시스템의 수치(Metric)를 시각화하여 모니터링합니다.
+## 🧪 02. 환경 구성
 
-* **Prometheus:** 실시간 RPS, 응답 시간(p95), Pod 상태 메트릭 수집
-* **Grafana:** 수집된 메트릭을 바탕으로 'DropX 통합 대시보드' 구축
-* **Alertmanager:** 임계치 초과(예: 재고 0, Pod Restart) 시 Slack 실시간 알림
-* **k6:** 부하 테스트(k6) 결과와 Prometheus 메트릭을 연계하여 HPA 스케일 아웃 타이밍과 응답 지연(p95)의 상관관계를 분석했습니다.
----
+| 환경 | 목적 | 특징 |
+|------|------|------|
+| **Dev** | 개발 | 단일 replica, 빠른 배포 테스트 |
+| **Prod** | 운영 | HPA 활성화, 재고 정합성 검증 |
 
-## 9️⃣ 데이터 모델링 (MySQL + Redis)
-
-> DropX는 대규모 트래픽 환경에서 한정판 상품(Drop)을 안정적으로 판매하기 위해 **영구 저장소(MySQL)**와 **고속 정합성 레이어(Redis)**를 분리하여 설계되었습니다. 또한 Redis 선점 성공 후 MySQL 저장 실패에 대비하여, 주문 상태 보정 및 재처리를 위한 CronJob 기반 정합성 검증 작업을 설계했습니다.
-
-###  MySQL: 관계형 데이터베이스 (Persistence Layer)
-
-#### 📌 Table 1: `users` (사용자)
-| 컬럼 | 타입 | 제약 조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **id** | BIGINT | PK, AUTO_INCREMENT | 유저 식별자 |
-| **email** | VARCHAR(255) | UNIQUE, NOT NULL | 로그인 이메일 |
-| **password_hash** | VARCHAR(255) | NOT NULL | 해시된 비밀번호 |
-| **name** | VARCHAR(100) | NOT NULL | 회원 이름 |
-| **role** | ENUM | 'USER', 'ADMIN' | 권한 구분 (Default: 'USER') |
-| **created_at** | DATETIME | DEFAULT CURRENT_TIMESTAMP | 생성일 |
-
-* **JWT Payload:** `sub: id`, `role: role`, `exp: timestamp`
-
-#### 📌 Table 2: `Sneakers` (상품 정보)
-| 컬럼 | 타입 | 제약 조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **id** | BIGINT | PK, AUTO_INCREMENT | 상품 ID |
-| **brand** | VARCHAR(50) | NOT NULL | 브랜드 (Nike, Adidas 등) |
-| **name** | VARCHAR(100) | NOT NULL | 모델명 |
-| **price** | INT | NOT NULL | 판매 가격 |
-| **drop_at** | DATETIME | NOT NULL | 드롭 예정 시간 |
-| **created_at** | DATETIME | DEFAULT CURRENT_TIMESTAMP | 등록일 |
-
-#### 📌 Table 3: `SneakerSizes` (사이즈별 재고)
-| 컬럼 | 타입 | 제약 조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **id** | BIGINT | PK, AUTO_INCREMENT | PK |
-| **sneaker_id** | BIGINT | FK → Sneakers.id | 상품 외래키 |
-| **size** | INT | NOT NULL | 사이즈 (ex: 260) |
-| **stock** | INT | NOT NULL | MySQL 최종 재고 |
-| **updated_at** | DATETIME | ON UPDATE CURRENT_TIMESTAMP | 마지막 수정 시점 |
-> **Redis Mapping:** `stock:{sneaker_id}:{size}` 키로 실시간 재고 관리
-
-#### 📌 Table 4: `orders` (주문 내역)
-| 컬럼 | 타입 | 제약 조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **id** | BIGINT | PK, AUTO_INCREMENT | 주문 ID |
-| **user_id** | BIGINT | FK → Users.id | 주문자 외래키 |
-| **sneaker_id** | BIGINT | FK → Sneakers.id | 상품 외래키 |
-| **size** | INT | NOT NULL | 선택 사이즈 |
-| **status** | ENUM | RESERVED, CONFIRMED, CANCELLED | 주문 상태 |
-| **reserve_token** | VARCHAR(255) | UNIQUE, NOT NULL | Redis 선점 검증 토큰 |
-| **created_at** | DATETIME | DEFAULT CURRENT_TIMESTAMP | 주문 시간 |
-
-> **인덱스 전략** > `UNIQUE KEY uk_user_product (user_id, product_id)` : 1인 1개 구매 제한 방어
-
-#### 📌 Table 5: `System Logs` (Infra & Consistency)
-| 컬럼 | 타입 | 제약 조건 | 설명 |
-| :--- | :--- | :--- | :--- |
-| **id** | BIGINT | PK, AUTO_INCREMENT | 로그 ID |
-| **type** | VARCHAR(50) | NOT NULL | EVENT, CONSISTENCY, METRIC |
-| **message** | TEXT | NOT NULL | 상세 로그 (JSON 등) |
-| **created_at** | DATETIME | DEFAULT CURRENT_TIMESTAMP | 기록 시간 |
+### 리소스 예산 (12GB VM)
+| 컴포넌트 | CPU Request | Memory Request | 비고 |
+|---------|------------|----------------|------|
+| MySQL | 250m | 512Mi | StatefulSet |
+| Redis | 100m | 256Mi | StatefulSet |
+| auth-service | 100m | 128Mi | Deployment |
+| product-service | 100m | 128Mi | Deployment |
+| order-service × 5 | 1000m | 1280Mi | HPA max |
+| kube-prometheus-stack | 420m | 800Mi | monitoring NS |
+| k3s system + ArgoCD | ~300m | ~1Gi | 시스템 |
+| **합계 (최대)** | **~2270m** | **~4.1Gi** | 12GB 내 여유 |
 
 ---
 
-###  Redis: 인메모리 데이터 (Speed Layer)
+## 🚀 03. 배포 전략 및 CI/CD
 
-| 기능 분류 | Key 패턴 | Type | 설명 |
-| :--- | :--- | :--- | :--- |
-| **실시간 재고** | `stock:product:{id}` | String | Lua Script 기반 원자적 차감 |
-| **중복 방지** | `order:lock:{pId}:{uId}` | String | SETNX 기반 락 (TTL 5분) |
-| **실시간 지표** | `metrics:drop:{status}` | String | 성공/실패 INCR 통계 수집 |
+### 파이프라인 개요
 
----
+```
+개발자 Git Push
+       ↓
+GitLab CI (빌드)
+   - Docker 이미지 Build
+   - GitLab Registry Push
+   - manifest repo에 이미지 태그 업데이트
+       ↓
+ArgoCD 자동 동기화 (GitOps)
+       ↓
+k3s 클러스터에 자동 배포
+       ↓
+Prometheus 메트릭 수집
+```
 
-###  주문 처리 시나리오 (Order Process)
+| 단계 | 도구 | 기능 |
+|------|------|------|
+| **CI** | GitLab CI | FastAPI 앱 빌드, 이미지 push |
+| **CD** | ArgoCD | GitOps 방식 배포, Health 기반 롤백 |
+| **테스트** | k6 | 외부 PC에서 부하 시뮬레이션 |
 
-1. **중복 체크**: `SETNX order:lock:{pId}:{uId}` 성공 시 진행
-2. **재고 차감**: Lua Script를 통한 원자적 수량 체크 및 `DECR`
-   ```lua
-   local stock = tonumber(redis.call("get", KEYS[1]) or "0")
-   if stock > 0 then redis.call("decr", KEYS[1]) return 1 else return 0 end
+### 배포 전략
+- **Development**: Rolling update (다운타임 허용)
+- **Production**: Blue-Green (무중단 배포, 추후 적용)
 
----
-
-## 🔟 향후 확장 계획
-
-DropX는 현재 고동시성 주문 환경에서의 데이터 정합성과 자동 확장성을 검증하는 데 초점을 맞추고 있습니다.  
-향후 Production Readiness 강화를 위해 아래 항목들을 단계적으로 확장할 계획입니다.
-
----
-
-### 10-1 Loki 기반 중앙 로그 수집
-
-- Grafana Loki를 도입하여 분산 환경의 애플리케이션 로그를 중앙 집중화
-- Prometheus 메트릭과 연계한 통합 장애 분석 환경 구축
-- 장애 발생 시 Metrics → Logs → Trace 순의 추적 체계 확립
-
-### 10-2 Rate Limiting
-
-Ingress 및 Redis 기반 요청 속도 제한 적용.
-
-**Expected Impact**
-
-- Bot 트래픽 방어  
-- API 남용 방지  
-- 웨이팅 룸 이전 1차 보호 계층 확보
-
-> 본 프로젝트는 시스템의 한계 상황과 Self-Healing 능력을 검증하기 위해 초기 단계에서는 Rate Limiting을 의도적으로 적용하지 않았습니다.
-
-### 10-3 Redis 기반 Waiting Room (Queue Gate)
-
-대량 트래픽 유입 시 주문 API 앞단에서 사용자 유입을 제어하는 대기열 시스템 도입 예정.
-
-**Goals**
-
-- 순간 트래픽 평탄화
-- 시스템 과부하 사전 차단
-- 공정한 선착순 처리 보장
-
-### 10-4 배포 전략 고도화 (Canary / Blue-Green)
-
-GitOps 파이프라인과 연계한 점진적 배포 전략 도입.
-
-**Goals**
-
-- 무중단 배포 안정성 향상  
-- 배포 리스크 최소화  
-- 빠른 롤백 지원  
+### 이미지 태그 전략
+- **개발**: `latest` (빠른 반복)
+- **운영**: `$CI_COMMIT_SHORT_SHA` (롤백 가능)
 
 ---
 
-# 결론
-DropX는 단순 이커머스가 아닌 동시성 충돌 상황에서 재고 정합성을 보장하는 실무형 kubernetes GitOps 기반 운영 시스템이다.
+## 📦 04. IaC 구성 전략
 
+### 매니페스트 구조
+```
+dropx-manifests/
+├── namespace/          # dropx namespace
+├── rbac/               # ServiceAccount, Role, RoleBinding
+├── configmap/          # 환경 변수
+├── secret/             # DB 비밀번호, JWT Secret (Git 제외)
+├── storage/            # PVC (local-path 자동 PV 생성)
+├── mysql/              # StatefulSet
+├── redis/              # StatefulSet
+├── auth-service/       # Deployment
+├── product-service/    # Deployment
+├── order-service/      # Deployment + HPA
+├── ingress/            # Nginx Ingress (192.168.10.230)
+├── hpa/                # HorizontalPodAutoscaler
+├── pdb/                # PodDisruptionBudget
+├── cronjob/            # 재고 초기화 작업
+└── monitoring/         # Prometheus Helm values
+```
+
+### 적용 순서
+1. **Infrastructure**: namespace → rbac → secret → configmap → pvc
+2. **Data Layer**: mysql → redis (DDL 적용 대기)
+3. **Application**: auth → product → order (이미지 빌드 후)
+4. **Networking**: ingress → hpa → pdb
+5. **Observability**: monitoring (Helm 설치)
+
+---
+
+## 🩺 05. 모니터링 및 부하테스트 구성
+
+### 모니터링 스택
+
+| 목적 | 도구 | 메트릭 |
+|------|------|--------|
+| **Metrics** | Prometheus | Pod CPU/Memory, Request Rate, Latency |
+| **Dashboard** | Grafana (192.168.10.231) | 실시간 KPI, 재고 현황, 주문 성공률 |
+| **Alerting** | Alertmanager | OOMKilled, CPU Throttling, Pod Down |
+
+### 핵심 메트릭
+- `order_requests_total`: 주문 요청 총 개수
+- `order_success_total`: 주문 성공 개수
+- `redis_stock_remaining`: 실시간 재고 수량
+- `http_request_duration_seconds`: p50, p95, p99 레이턴시
+
+### 부하 테스트 전략
+
+| 시나리오 | VU | Duration | 목표 |
+|---------|-----|----------|------|
+| **Scenario A** | 5,000 | 10분 | p95 ≤ 200ms |
+| **Scenario B** | 10,000 | 5분 | Pod Scaling 검증 |
+| **Scenario C** | Kill-pod | 3분 | 재고 음수 0건 |
+
+**실행 위치**: 반드시 외부 PC #2에서 실행 (측정 왜곡 방지)
+
+---
+
+## 🔒 06. 보안 정책
+
+### 인증 및 권한
+- **JWT 토큰**: HS256, payload 최소화 (sub, role, exp)
+- **Secret 관리**: Kubernetes Secret (base64), Git 커밋 금지
+- **RBAC**: ServiceAccount 기반 최소 권한 부여
+
+### 네트워크 보안
+- **Ingress**: Nginx Ingress Controller (192.168.10.230)
+- **NetworkPolicy**: 추후 적용 (Pod 간 통신 제한)
+- **Registry**: HTTP 허용 (insecure-registries), 내부망 전용
+
+### 이미지 보안
+- **Base Image**: Python 3.11-slim (최소 공격 표면)
+- **Scan**: GitLab CI에서 Trivy 스캔 (추후 적용)
+
+---
+
+## 💥 07. 장애 대응 및 백업
+
+### 복구 목표
+- **RTO (복구 시간)**: 5분 (Pod 재시작)
+- **RPO (복구 시점)**: 0분 (Redis 메모리 + MySQL 트랜잭션)
+
+### 백업 전략
+| 대상 | 방법 | 주기 |
+|------|------|------|
+| **MySQL 데이터** | mysqldump + PVC snapshot | 매일 0시 |
+| **Redis 재고** | RDB snapshot | 매 1시간 |
+| **매니페스트** | Git 버전 관리 | 커밋 단위 |
+
+### 장애 시나리오
+1. **Pod OOMKilled**: HPA가 자동 스케일링, PDB로 최소 replica 보장
+2. **MySQL 다운**: StatefulSet 자동 재시작, PVC로 데이터 유지
+3. **Redis 메모리 부족**: 재고 초기화 CronJob 실행
+4. **노드 장애**: 단일 노드 환경으로 수동 복구 (추후 멀티 노드 확장)
+
+---
+
+## 📎 참고 문서
+
+- [[k3s 공식 문서](https://docs.k3s.io/)](https://docs.k3s.io/)
+- [[ArgoCD 공식 문서](https://argo-cd.readthedocs.io/)](https://argo-cd.readthedocs.io/)
+- [[Prometheus Operator](https://prometheus-operator.dev/)](https://prometheus-operator.dev/)
+- [[k6 부하 테스트 가이드](https://k6.io/docs/)](https://k6.io/docs/)
+- [[FastAPI 공식 문서](https://fastapi.tiangolo.com/)](https://fastapi.tiangolo.com/)
+- [[Redis Lua Scripting](https://redis.io/docs/manual/programmability/eval-intro/)](https://redis.io/docs/manual/programmability/eval-intro/)
+
+---
+
+## 📚 Wiki 페이지 목록
+
+### 🛠 기술 문서
+- [[API 명세](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - REST API 엔드포인트 및 Request/Response
+- [[ERD 및 데이터 모델](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - MySQL 스키마 설계
+- [[환경 설정 가이드](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - k3s 설치부터 ArgoCD 연동까지
+- [[트러블슈팅](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 자주 발생하는 문제 및 해결 방법
+
+### 🏗 아키텍처 문서
+- [[전체 아키텍처](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 쿠버네티스 인프라 다이어그램
+- [[서비스 흐름도](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 요청 처리 흐름
+- [[재고 동시성 제어](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Redis Lua Script 설계
+
+### 🚀 배포 가이드
+- [[01. Registry 설정](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - GitLab Registry HTTP 연동
+- [[02. 모니터링 설치](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Prometheus + Grafana
+- [[03. ArgoCD 연동](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - GitOps 구성
+- [[04. k6 부하 테스트](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 성능 검증
+
+### 📊 운영 문서
+- [[HPA 운영 가이드](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 오토스케일링 정책
+- [[백업 및 복구](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 데이터 백업 전략
+- [[메트릭 수집 가이드](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - Prometheus 메트릭 정의
+
+### 🙋 회고 및 피드백
+- [[Sprint 회고](https://claude.ai/chat/%EB%A7%81%ED%81%AC)](링크) - 단계별 진행 상황 및 개선 사항
