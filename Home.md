@@ -168,7 +168,7 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 ### 🛠 기술 문서
 1. [[API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](API-명세서) - 엔드포인트
 2. [[ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81)](ERD-및-데이터-모델) - DB 모델링
-3. [[트러블슈팅](https://claude.ai/chat/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](트러블슈팅) - 자주 발생하는 문제 해결
+3. [[트러블슈팅](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](트러블슈팅) - 자주 발생하는 문제 해결
 
 ---
 
