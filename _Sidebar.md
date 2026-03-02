@@ -71,8 +71,8 @@
 
 #### 📌 릴리즈 노트
 * __[[v1.0.0 릴리즈](https://claude.ai/chat/v1.0.0-%EB%A6%B4%EB%A6%AC%EC%A6%88)]__
-* __[[Known Issues](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8
-Known Issues https://github.com/msp-architect-2026/kim-youngchan/wiki/Known-Issues)]__
+* __[[Known Issues](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8) ]__
+
 
 #### 🙋 회의록 & 멘토링
 * __[[멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)]__
