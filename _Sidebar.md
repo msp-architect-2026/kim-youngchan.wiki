@@ -71,7 +71,7 @@
 
 #### 📌 릴리즈 노트
 * __[[v1.0.0 릴리즈](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8)]__
-* __[[Known Issues]()]__
+* __[[Known Issues](https://github.com/msp-architect-2026/kim-youngchan/wiki/Known-Issues)]__
 
 
 #### 🙋 회의록 & 멘토링
