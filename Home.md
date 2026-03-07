@@ -46,10 +46,10 @@ graph LR
 | Phase | 목표 | 상태 |
 |-------|------|------|
 | **Phase 1** | k3s 클러스터 + MetalLB + Registry 설정 | ✅ 완료 |
-| **Phase 2** | MySQL + Redis StatefulSet 배포 | 진행 중 |
-| **Phase 3** | FastAPI 마이크로서비스 개발 |  예정 |
-| **Phase 4** | GitLab CI + ArgoCD GitOps |  예정 |
-| **Phase 5** | Prometheus + Grafana 구성 |  예정 |
+| **Phase 2** | MySQL + Redis StatefulSet 배포 | ✅ 완료 |
+| **Phase 3** | FastAPI 마이크로서비스 개발 |  ✅ 완료 |
+| **Phase 4** | GitLab CI + ArgoCD GitOps |  ✅ 완료 |
+| **Phase 5** | Prometheus + Grafana 구성 |  ✅ 완료 |
 | **Phase 6** | k6 부하 테스트 (5,000 VU) |  예정 |
 
 ---
