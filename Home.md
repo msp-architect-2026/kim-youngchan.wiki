@@ -99,11 +99,11 @@ graph LR
 
 | 카테고리 | 링크 |
 |---------|------|
-| **Kubernetes** | [[k3s 공식 문서](https://docs.k3s.io/)](https://docs.k3s.io/) |
-| **GitOps** | [[ArgoCD 공식 문서](https://argo-cd.readthedocs.io/)](https://argo-cd.readthedocs.io/) |
-| **모니터링** | [[Prometheus Operator](https://prometheus-operator.dev/)](https://prometheus-operator.dev/) |
-| **부하 테스트** | [[k6 가이드](https://k6.io/docs/)](https://k6.io/docs/) |
-| **FastAPI** | [[FastAPI 문서](https://fastapi.tiangolo.com/)](https://fastapi.tiangolo.com/) |
+| **Kubernetes** | https://docs.k3s.io/ |
+| **GitOps** | https://argo-cd.readthedocs.io/ |
+| **모니터링** | https://prometheus-operator.dev/ |
+| **부하 테스트** | https://k6.io/docs/ |
+| **FastAPI** | https://fastapi.tiangolo.com/ |
 | **Redis** | https://redis.io/docs/latest/ |
 
 ---
