@@ -29,11 +29,11 @@
 
 ```mermaid
 graph LR
-    A[Phase 1<br/>인프라 구축] --> B[Phase 2<br/>데이터 계층]
-    B --> C[Phase 3<br/>앱 개발]
-    C --> D[Phase 4<br/>GitOps]
-    D --> E[Phase 5<br/>모니터링]
-    E --> F[Phase 6<br/>부하 테스트]
+    A[ 1<br/>인프라 구축] --> B[ 2<br/>데이터 계층]
+    B --> C[ 3<br/>앱 개발]
+    C --> D[ 4<br/>GitOps]
+    D --> E[ 5<br/>모니터링]
+    E --> F[ 6<br/>부하 테스트]
     
     style A fill:#e1f5ff
     style B fill:#fff4e1
@@ -42,96 +42,6 @@ graph LR
     style E fill:#e1ffe1
     style F fill:#ffe1e1
 ```
-
-| Phase | 목표 | 상태 |
-|-------|------|------|
-| **Phase 1** | k3s 클러스터 + MetalLB + Registry 설정 | ✅ 완료 |
-| **Phase 2** | MySQL + Redis StatefulSet 배포 | ✅ 완료 |
-| **Phase 3** | FastAPI 마이크로서비스 개발 |  ✅ 완료 |
-| **Phase 4** | GitLab CI + ArgoCD GitOps |  ✅ 완료 |
-| **Phase 5** | Prometheus + Grafana 구성 |  ✅ 완료 |
-| **Phase 6** | k6 부하 테스트 (5,000 VU) |  예정 |
-
----
-
-## 인프라 환경
-
-### 🖥️ 하드웨어 스펙
-```
-┌─────────────────────────────────┐
-│  VM (Ubuntu 22.04.5 LTS)       │
-│  ─────────────────────────────  │
-│  CPU: 2 vCPU (i7-11700 기반)   │
-│  RAM: 12GB                      │
-│  Disk: 110GB SSD                │
-│  Network: 192.168.10.99         │
-└─────────────────────────────────┘
-```
-
-### 🌐 네트워크 구성
-| 항목 | IP/값 | 용도 |
-|------|-------|------|
-| **k3s Node** | 192.168.10.99 | 쿠버네티스 클러스터 |
-| **GitLab** | 192.168.10.100 | CI/CD + Registry |
-| **Nginx Ingress** | 192.168.10.231 | 외부 트래픽 진입점 (k6 타겟) |
-| **Grafana** | 192.168.10.235 | 모니터링 대시보드 |
-| **ArgoCD** | 192.168.10.232 | GitOps 관리 UI |
-
----
-
-## 🚀 빠른 시작 가이드
-
-### 1️⃣ 사전 준비
-```bash
-# k3s 설치 확인
-kubectl version --short
-
-# MetalLB 확인
-kubectl get svc -n metallb-system
-
-# local-path provisioner 확인
-kubectl get storageclass
-```
-
-### 2️⃣ Registry 설정
-```bash
-# HTTP Registry 허용 설정
-sudo vi /etc/rancher/k3s/registries.yaml
-
-# imagePullSecret 생성
-kubectl create secret docker-registry gitlab-registry \
-  --docker-server=192.168.10.100 \
-  --docker-username=your-username \
-  --docker-password=your-token \
-  -n dropx
-```
-📖 자세한 내용: [[01. Registry 설정](https://01-Registry-%EC%84%A4%EC%A0%95)]
-
-### 3️⃣ 모니터링 설치
-```bash
-# kube-prometheus-stack 설치
-helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
-helm install kube-prometheus-stack prometheus-community/kube-prometheus-stack \
-  -n monitoring --create-namespace \
-  -f monitoring/prometheus-values.yaml
-```
-📖 자세한 내용: [[02. 모니터링 설치](https://claA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
-
-### 4️⃣ 매니페스트 적용
-```bash
-# 순서대로 적용
-kubectl apply -f namespace/namespace.yaml
-kubectl apply -f rbac/rbac.yaml
-kubectl apply -f secret/secret.yaml  # 실 값 입력 후
-kubectl apply -f configmap/configmap.yaml
-kubectl apply -f storage/pvc.yaml
-kubectl apply -f mysql/mysql.yaml
-kubectl apply -f redis/redis.yaml
-
-# MySQL 준비 대기
-kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
-```
-📖 자세한 내용: [[매니페스트 적용 순서](https:%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%88%9C%EC%84%9C)](매니페스트-적용-순서)
 
 ---
 
@@ -150,14 +60,14 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 ## 🗂 주요 문서
 
 ### 📖 시작하기
-1. [[프로젝트 개요](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)](프로젝트-개요) - 왜 이 프로젝트를 시작했는가?
-2. [[기술 스택](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](기술-스택) - 왜 이 기술들을 선택했는가?
-3. [[설치 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)](설치-가이드) - 처음부터 끝까지 단계별 가이드
+1. [프로젝트 개요](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94) - 왜 이 프로젝트를 시작했는가?
+2. [기술 스택](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D) - 왜 이 기술들을 선택했는가?
+3. [설치 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) - 처음부터 끝까지 단계별 가이드
 
 ### 🏗 아키텍처
-1. [[전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](전체-아키텍처) - 쿠버네티스 인프라 다이어그램
-2. [[서비스 흐름도](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84)](서비스-흐름도) - 요청 처리 흐름
-3. [[재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4)](재고-동시성-제어) - Redis Lua Script 설계
+1. [전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98) - 쿠버네티스 인프라
+2. [서비스 흐름도](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84) - 요청 처리 흐름
+3. [재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4) - Redis Lua Script 설계
 
 ### 🚀 배포
 1. [[01. Registry 설정](https://github.com/msp-architect-2026/kim-youngchan/wiki/01-registry-%EC%84%A4%EC%A0%95)](01-Registry-설정)
@@ -166,13 +76,11 @@ kubectl wait --for=condition=ready pod/mysql-0 -n dropx --timeout=120s
 4. [[04. k6 부하 테스트](https://github.com/msp-architect-2026/kim-youngchan/wiki/04.-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)](04-k6-부하-테스트)
 
 ### 🛠 기술 문서
-1. [[API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)](API-명세서) - 엔드포인트
-2. [[ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81)](ERD-및-데이터-모델) - DB 모델링
-3. [[트러블슈팅](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)](트러블슈팅) - 자주 발생하는 문제 해결
+1. [API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) - 엔드포인트
+2. [ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81) - DB 모델링
+3. [트러블슈팅](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) - 자주 발생하는 문제 해결
 
 ---
-
-## 🎯 성과 지표
 
 ### 🏆 달성 목표
 - k3s 단일 노드 클러스터 구축
