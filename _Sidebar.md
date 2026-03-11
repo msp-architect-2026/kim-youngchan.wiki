@@ -72,11 +72,7 @@
 ### 📝 개발 일지 & 회고
 ####  Phase별 회고
 * [Phase 1 회고](https://claude.ai/chat/Phase-1-%ED%9A%8C%EA%B3%A0)
-* [Phase 2 회고]
-* [Phase 3 회고]
-* [Phase 4 회고]
-* [Phase 5 회고]
-* [Phase 6 회고]
+
 
 #### 📌 릴리즈 노트
 * [v1.0.0 릴리즈](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8)
