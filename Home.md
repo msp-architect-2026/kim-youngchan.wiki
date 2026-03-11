@@ -104,7 +104,7 @@ graph LR
 | **모니터링** | [[Prometheus Operator](https://prometheus-operator.dev/)](https://prometheus-operator.dev/) |
 | **부하 테스트** | [[k6 가이드](https://k6.io/docs/)](https://k6.io/docs/) |
 | **FastAPI** | [[FastAPI 문서](https://fastapi.tiangolo.com/)](https://fastapi.tiangolo.com/) |
-| **Redis** | [[Redis Lua Scripting](https://redis.io/docs/manual/programmability/eval-intro/)](https://redis.io/docs/manual/programmability/eval-intro/) |
+| **Redis** | https://redis.io/docs/latest/ |
 
 ---
 
