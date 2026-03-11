@@ -85,5 +85,5 @@
 #### 🙋 회의록 & 멘토링
 * 멘토링
   * [1주차 1차 멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)
-  * [1주차 2차 멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/2026.03.04-%EC%A4%91%EA%B0%84%EC%A0%90%EA%B2%80-%EB%B0%8F-%EB%A9%98%ED%86%A0%EB%A7%81)
+  * [1주차 중간점검 및 멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/2026.03.04-%EC%A4%91%EA%B0%84%EC%A0%90%EA%B2%80-%EB%B0%8F-%EB%A9%98%ED%86%A0%EB%A7%81)
 * [스프린트 회고]
