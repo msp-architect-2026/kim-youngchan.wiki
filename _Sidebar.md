@@ -83,7 +83,7 @@
 
 
 #### 🙋 회의록 & 멘토링
-* [멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)
-  * [1주차 회의록]
+* 멘토링
+  * [1주차 회의록](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)
   * [2주차 회의록]
 * [스프린트 회고]
