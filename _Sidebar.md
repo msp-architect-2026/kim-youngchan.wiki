@@ -52,7 +52,7 @@
 * __📊 [[Grafana 대시보드](https://claude.ai/chat/Grafana-%EB%B3%B4%EB%93%9C)]__
 * __🚨 [[Alert 정책](https://claude.ai/chat/A0%95%EC%B1%85)]__
 * __🔥 [[k6 시나리오 설계](https://claude.ai/chat/k6-6%AC%EC%98%A4-%EC%84%A4%EA%B3%84)]__
-* __✅ [[성능 목표 검증](https://claude.ai/chat/%EA9%ED%91%9C-%EA%B2%80%EC%A6%9D)]__
+* __✅ [성능 목표 검증](https://claude.ai/chat/%EA9%ED%91%9C-%EA%B2%80%EC%A6%9D)__
 * __🧪 [[재고 정합성 검증](https://claude.ai/chat/%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D)]__
 
 ---
