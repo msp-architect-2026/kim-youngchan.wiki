@@ -55,7 +55,7 @@
 * ✅ [성능 목표 검증](https://claude.ai/chat/%EA9%ED%91%9C-%EA%B2%80%EC%A6%9D)
     *  [Scenario A: 로직 및 리소스 검증](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-a.-%EB%A1%9C%EC%A7%81-%EA%B2%80%EC%A6%9D)
     *  [Scenario B: 재고 소진 및 정합성](링크주소)
-    *  [Scenario C: 최대 부하 및 5000 vu ](링크주소)
+    *  [Scenario C: 최대 부하 및 5000 vu ](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-C.)
 * 🧪 [재고 정합성 검증](https://claude.ai/chat/%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D)
 
 ---
