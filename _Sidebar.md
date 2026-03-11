@@ -53,15 +53,15 @@
 * 🚨 [Alert 정책](https://claude.ai/chat/A0%95%EC%B1%85)
 * 🔥 [k6 시나리오 설계](https://claude.ai/chat/k6-6%AC%EC%98%A4-%EC%84%A4%EA%B3%84)
 * ✅ [성능 목표 검증](https://claude.ai/chat/%EA9%ED%91%9C-%EA%B2%80%EC%A6%9D)
-    * 🔹 [Scenario A: 로직 및 리소스 검증](링크주소)
-    * 🔹 [Scenario B: 재고 소진 및 정합성](링크주소)
-    * 🔹 [Scenario C: 최대 부하 및 카오스](링크주소)
+    *  [Scenario A: 로직 및 리소스 검증](링크주소)
+    *  [Scenario B: 재고 소진 및 정합성](링크주소)
+    *  [Scenario C: 최대 부하 및 5000 vu ](링크주소)
 * 🧪 [재고 정합성 검증](https://claude.ai/chat/%ED%95%A9%EC%84%B1-%EA%B2%80%EC%A6%9D)
 
 ---
 
 ### 🔒 보안 & 정책
-* 🔐 [Secret 관리 가이드](https://claude.ai/chat/Secret-%EA%B4%80%EB%A6%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)
+* 🔐 [Seaeld Secret 관리 가이드](https://claude.ai/chat/Secret-%EA%B4%80%EB%A6%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)
 * 🛡 [RBAC 정책](https://claude.ai/chat/RBAC-%EC%A0%95%EC%B1%85)
 * 🔒 [이미지 보안](https://claude.ai/chat/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%B4%EC%95%88)
 * 🌐 [네트워크 보안](https://claude.ai/chat/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%B4%EC%95%88)
