@@ -16,7 +16,7 @@
 
 ---
 
-## 1차 테스트 결과 ❌
+## 🔄 1차 테스트 결과 ❌
 
 **실행 일자**: 2026-03-11
 
@@ -81,67 +81,69 @@ iterations:             1609
 ## 다음 단계
 
 - [ ] Redis 캐시 확인 및 Warm-up 적용 후 **2차 테스트** 진행
-- [ ] `http_req_duration` p(95) < 1000ms 달성 목표
+- [ ] `http_req_duration` p(95) < 200ms 달성 목표
 
 ---
 
-## 2차 테스트 결과 ✅ PASS
+## 🔄 2차 테스트 결과 ❌ FAIL
 
 **실행 일자**: 2026-03-11  
 **개선 사항**: product-service `get_sneaker_detail` Redis 캐시 적용
 
 ### 결과 요약
 
-| 메트릭 | 1차 | 2차 | 상태 |
-|--------|-----|-----|------|
-| http_req_duration p(95) | 1.72s | **549ms** | ✅ |
-| dropx_detail_duration p(95) | 2.01s | **586ms** | ✅ |
-| dropx_list_duration p(95) | 1.01s | **578ms** | ✅ |
-| dropx_reserve_duration p(95) | 59ms | 314ms | ✅ |
-| dropx_confirm_duration p(95) | 69ms | 155ms | ✅ |
-| dropx_real_error_rate | 0.06% | **0.00%** | ✅ |
-| checks | 100% | 100% | ✅ |
+| 메트릭 | 1차 | 2차 | 목표 | 상태 |
+|--------|-----|-----|------|------|
+| http_req_duration p(95) | 1.72s | 549ms | < 200ms | ❌ |
+| dropx_detail_duration p(95) | 2.01s | 586ms | < 200ms | ❌ |
+| dropx_list_duration p(95) | 1.01s | 578ms | < 200ms | ❌ |
+| dropx_reserve_duration p(95) | 59ms | 314ms | < 200ms | ❌ |
+| dropx_confirm_duration p(95) | 69ms | 155ms | < 200ms | ✅ |
+| dropx_real_error_rate | 0.06% | 0.00% | < 5% | ✅ |
+| checks | 100% | 100% | 100% | ✅ |
 
 ### 상세 수치
 ```
 checks_total.......: 6728    133.005365/s
 checks_succeeded...: 100.00%
 
-dropx_confirm_duration: avg=67ms   p(95)=155ms
-dropx_detail_duration:  avg=274ms  p(95)=586ms
-dropx_list_duration:    avg=266ms  p(95)=578ms
-dropx_reserve_duration: avg=92ms   p(95)=314ms
+dropx_confirm_duration: avg=67ms   p(95)=155ms  ✅
+dropx_detail_duration:  avg=274ms  p(95)=586ms  ❌
+dropx_list_duration:    avg=266ms  p(95)=578ms  ❌
+dropx_reserve_duration: avg=92ms   p(95)=314ms  ❌
 dropx_real_error_rate:  0.00% (0/3264)
 dropx_sold_out:         3124 (재고 소진 - 정상)
-http_req_duration:      avg=209ms  p(95)=549ms  ← threshold 통과
+http_req_duration:      avg=209ms  p(95)=549ms  ❌
 iterations:             3224
 ```
 
 ### 개선 분석
 
-**원인**: `get_sneaker_detail`이 매 요청마다 DB 조회 수행  
 **조치**: Redis detail 캐시 적용 (`sneaker:detail:{sneaker_id}`)
 ```
-캐시 적용 전 후 비교
-detail p(95): 2.01s → 586ms  (-71%)
-http_req p(95): 1.72s → 549ms  (-68%)
-에러율: 0.06% → 0.00%
+캐시 적용 전후 비교
+detail p(95):    2.01s → 586ms  (-71%)
+http_req p(95):  1.72s → 549ms  (-68%)
+에러율:          0.06% → 0.00%
 ```
 
-**캐시 동작 확인**
-```bash
-$ kubectl exec -i redis-0 -n dropx -- redis-cli KEYS "sneaker:detail:*"
-sneaker:detail:1
+캐시 HIT 정상 동작 확인:
+```
+Cache HIT: sneaker detail 1
+Cache HIT: 1 sneakers
 ```
 
----
+### 문제 분석
 
-## Scenario A 최종 결론 ✅ PASS
+캐시는 정상 동작하나 p(95) 200ms 목표 미달.  
+원인 파악 진행 중:
+- Ingress → Service → Pod 경유 오버헤드 의심
+- Pod 직접 호출 vs Ingress 경유 레이턴시 비교 필요
 
-| 항목 | 결과 |
-|------|------|
-| checks | 100% (6728/6728) |
-| 실제 에러율 | 0.00% |
-| http_req_duration p(95) | 549ms (< 1000ms) |
-| 재고 선점 로직 | 정상 (Redis Lua Script) |
-| 재고 소진 처리 | 정상 (409 → 비실패 처리) |
+### 후속 조치 (Action Plan)
+
+| 항목 | 내용 | 상태 |
+|------|------|------|
+| Pod 직접 호출 레이턴시 측정 | Ingress 오버헤드 여부 확인 | 🔄 진행 중 |
+| reserve 응답시간 개선 | p(95) 314ms → 200ms 이하 | ⏳ |
+| list/detail 응답시간 개선 | p(95) 578/586ms → 200ms 이하 | ⏳ |
