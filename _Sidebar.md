@@ -18,7 +18,7 @@
 ---
 
 ### 🛠 기술 문서
-*  [API 명세서](https://claude.ai/ch5%EC%84%B8%EC%84%9C)
+*  [API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C)
 *  [ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81)
 *  [MySQL DDL](https://claude.ai/chat/MySQL-DDL)
 *  [Redis Lua Script](https://claude.ai/chat/Redis-Lua-Script)
