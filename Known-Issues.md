@@ -5,7 +5,7 @@
 
 ---
 
-## 📌 Application Layer
+## 📌 애플리케이션 레이어 (비즈니스 로직 & 보안)
 
 ### 01 · GET /api/orders 500 Internal Server Error
 | 항목 | 내용 | 상태 |
@@ -65,7 +65,7 @@
 
 ---
 
-## 📌 Infrastructure & GitOps Layer
+## 📌 인프라 및 배포 레이어 (Kubernetes & GitOps)
 
 ### 08 · MetalLB v0.13+ spec.loadBalancerIP 거부
 | 항목 | 내용 | 상태 |
@@ -157,7 +157,7 @@
 
 ---
 
-## 📌 Load Test & Validation
+## 📌 부하 테스트 및 성능 검증 레이어 (Reliability)
 
 ### 19 · p95 응답시간 200ms 초과
 | 항목 | 내용 | 상태 |
