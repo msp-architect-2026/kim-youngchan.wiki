@@ -53,7 +53,7 @@ graph LR
 | **재고 음수 발생** | 0건 | Redis 검증 스크립트 |
 | **주문 성공률** | ≥ 99% | order_success_total / order_requests_total |
 | **Pod 복구 시간** | ≤ 30초 | kill-pod 테스트 |
-| **HPA 스케일링** | 1 → 5 replicas | CPU 60% 도달 시 |
+| **HPA 스케일링** | 1 → 5 replicas | CPU 80% 도달 시 |
 
 ---
 
