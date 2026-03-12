@@ -77,7 +77,7 @@
 **Phase 1: 인프라 구축**
 * [01. Registry 설정](https://github.com/msp-architect-2026/kim-youngchan/wiki/01-registry-%EC%84%A4%EC%A0%95)
 * [02. 모니터링 설치](https://github.com/msp-architect-2026/kim-youngchan/wiki/02.-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)
-* [03. ArgoCD 연동](https://github.com/msp-architect-2026/kim-youngchan/wiki/03.-ArgoCD-%EC%97%B0%EB%8F%99)
+* [03. ArgoCD 연동](https://github.com/msp-architect-2026/kim-youngchan/wiki/03.-ArgoCD)
 * [04. k6 부하 테스트](https://github.com/msp-architect-2026/kim-youngchan/wiki/k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%ED%99%98%EA%B2%BD%EC%A4%80%EB%B9%84)
  
 **Phase 2: 서비스 배포**
