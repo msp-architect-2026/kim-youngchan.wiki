@@ -7,7 +7,7 @@
 <p>
 <hr>
 <h2>📌 프로젝트 핵심 가치</h2>
-<h3>🎯 해결하고자 하는 문제</h3>
+<h3> 해결하고자 하는 문제</h3>
 <p>한정판 운동화 드롭 시나리오에서 <strong>수천 명의 사용자가 동시에 주문</strong>할 때:</p>
 <ul>
 <li> 재고가 음수로 떨어지는 문제</li>
@@ -59,23 +59,23 @@ graph LR
 
 ## 🗂 주요 문서
 
-### 📖 시작하기
+### 시작하기
 1. [프로젝트 개요](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94) - 왜 이 프로젝트를 시작했는가?
 2. [기술 스택](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D) - 왜 이 기술들을 선택했는가?
 3. [설치 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C) - 처음부터 끝까지 단계별 가이드
 
-### 🏗 아키텍처
+###  아키텍처
 1. [전체 아키텍처](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98) - 쿠버네티스 인프라
 2. [서비스 흐름도](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%9C%EB%B9%84%EC%8A%A4-%ED%9D%90%EB%A6%84%EB%8F%84) - 요청 처리 흐름
 3. [재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4) - Redis Lua Script 설계
 
-### 🚀 배포
+###  배포
 1. [[01. Registry 설정](https://github.com/msp-architect-2026/kim-youngchan/wiki/01-registry-%EC%84%A4%EC%A0%95)](01-Registry-설정)
 2. [[02. 모니터링 설치](https://github.com/msp-architect-2026/kim-youngchan/wiki/02.-%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81-%EC%84%A4%EC%B9%98)](02-모니터링-설치)
 3. [[03. ArgoCD 연동](https://github.com/msp-architect-2026/kim-youngchan/wiki/03.-ArgoCD-%EC%97%B0%EB%8F%99)](03-ArgoCD-연동)
 4. [[04. k6 부하 테스트](https://github.com/msp-architect-2026/kim-youngchan/wiki/04.-k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)](04-k6-부하-테스트)
 
-### 🛠 기술 문서
+###  기술 문서
 1. [API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) - 엔드포인트
 2. [ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81) - DB 모델링
 3. [트러블슈팅](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85) - 자주 발생하는 문제 해결
