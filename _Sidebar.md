@@ -193,24 +193,10 @@
 <summary>🔧 <b>트러블슈팅</b></summary>
 <br>
  
-**일반 문제**
+**모든 트러블슈팅**
 * [트러블슈팅 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%8A%B8%EB%9F%AC%EB%B8%94%EC%8A%88%ED%8C%85)
 * [Known Issues](https://github.com/msp-architect-2026/kim-youngchan/wiki/Known-Issues)
- 
-**Pod 문제**
-* [ImagePullBackOff](https://github.com/msp-architect-2026/kim-youngchan/wiki/ImagePullBackOff)
-* [CrashLoopBackOff](https://github.com/msp-architect-2026/kim-youngchan/wiki/CrashLoopBackOff)
-* [OOMKilled](https://github.com/msp-architect-2026/kim-youngchan/wiki/OOMKilled)
-* [Pending 상태](https://github.com/msp-architect-2026/kim-youngchan/wiki/Pending-%EC%83%81%ED%83%9C)
- 
-**네트워크 문제**
-* [Ingress 502 오류](https://github.com/msp-architect-2026/kim-youngchan/wiki/Ingress-502-%EC%98%A4%EB%A5%98)
-* [Service 연결 실패](https://github.com/msp-architect-2026/kim-youngchan/wiki/Service-%EC%97%B0%EA%B2%B0-%EC%8B%A4%ED%8C%A8)
- 
-**데이터베이스 문제**
-* [MySQL 연결 실패](https://github.com/msp-architect-2026/kim-youngchan/wiki/MySQL-%EC%97%B0%EA%B2%B0-%EC%8B%A4%ED%8C%A8)
-* [Redis 연결 실패](https://github.com/msp-architect-2026/kim-youngchan/wiki/Redis-%EC%97%B0%EA%B2%B0-%EC%8B%A4%ED%8C%A8)
- 
+
 </details>
  
 ---
