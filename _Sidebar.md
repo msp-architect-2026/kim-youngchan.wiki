@@ -62,7 +62,7 @@
 ---
 
 ### 🔒 보안 & 정책
-*  [Seaeld Secret 관리 가이드](https://claude.ai/chat/Secret-%EA%B4%80%EB%A6%AC-%EA%B0%80%EC%9D%B4%EB%93%9C)
+*  [Seaeld Secret 관리 가이드](https://github.com/msp-architect-2026/kim-youngchan/wiki/sealed)
 *  [RBAC 정책](https://claude.ai/chat/RBAC-%EC%A0%95%EC%B1%85)
 *  [이미지 보안](https://claude.ai/chat/%EC%9D%B4%EB%AF%B8%EC%A7%80-%EB%B3%B4%EC%95%88)
 *  [네트워크 보안](https://claude.ai/chat/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EB%B3%B4%EC%95%88)
