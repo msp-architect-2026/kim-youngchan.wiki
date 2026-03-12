@@ -205,13 +205,8 @@
 <summary>📝 <b>회고 & 회의록</b></summary>
 <br>
  
-**Phase별 회고**
-* [Phase 1 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-1-%ED%9A%8C%EA%B3%A0)
-* [Phase 2 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-2-%ED%9A%8C%EA%B3%A0)
-* [Phase 3 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-3-%ED%9A%8C%EA%B3%A0)
-* [Phase 4 회고]()
-* [Phase 5 회고]()
-* [Phase 6 회고]()
+**프로젝트 마무리 회고**
+* [개인 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-1-%ED%9A%8C%EA%B3%A0)
 
  
 **멘토링 & 회의록**
