@@ -42,6 +42,20 @@
 </details>
  
 ---
+ 
+<details>
+<summary>🎨 <b>UI (User Interface)</b></summary>
+<br>
+ 
+**Design**
+* [화면설계서](https://github.com/msp-architect-2026/kim-youngchan/wiki/%ED%99%94%EB%A9%B4%EC%84%A4%EA%B3%84%EC%84%9C)
+ 
+**Monitoring UI**
+* [대시보드](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)
+ 
+</details>
+ 
+---
  
 <details>
 
