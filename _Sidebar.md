@@ -255,8 +255,7 @@
 * [네트워크 구성 변경](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%84%A4%ED%8A%B8%EC%9B%8C%ED%81%AC-%EA%B5%AC%EC%84%B1-%EB%B3%80%EA%B2%BD)
  
 **교훈 및 개선**
-* [설계 단계 개선점](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%84%A4%EA%B3%84-%EB%8B%A8%EA%B3%84-%EA%B0%9C%EC%84%A0%EC%A0%90)
-* [차기 프로젝트 적용 사항](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%B0%A8%EA%B8%B0-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%82%AC%ED%95%AD)
+* [교훈,개선 및 차기 프로젝트 적용 사항](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%B0%A8%EA%B8%B0-%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%82%AC%ED%95%AD)
  
 </details>
  
