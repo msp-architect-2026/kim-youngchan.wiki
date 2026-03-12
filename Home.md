@@ -87,7 +87,7 @@ graph LR
 - GitLab CI/CD 파이프라인 구축
 - ArgoCD GitOps 연동
 - Prometheus + Grafana 모니터링
-- k6 부하 테스트 p95 ≤ 200ms 달성
+- k6 부하 테스트 p95 ≤ 200ms 미달성 📌 (확장설계 이행 예정)
 - 재고 음수 0건 검증
 - Pod 장애 내성 확인
 
