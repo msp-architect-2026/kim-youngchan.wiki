@@ -42,7 +42,7 @@
 </details>
  
 ---
- 
+
 <details>
 <summary>🎨 <b>UI (User Interface)</b></summary>
 <br>
