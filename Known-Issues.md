@@ -1,516 +1,122 @@
-# Known Issues
- 
-> **프로젝트**: DropX — 고트래픽 한정판 신발 이커머스 플랫폼  
-> **범위**: 부하 테스트 · 인프라 · 검증 전 과정에서 발생한 실제 이슈 기록  
-> **상태 기준**: 🔴 미해결 · 🟡 우회 중 · 🟢 해결 완료
- 
+# DropX 트러블슈팅 위키 (Troubleshooting Wiki)
+
+## 📌 A. 인프라 및 클러스터 (Infra & K3s)
+
+### 1. Helm 배포 시 기존 리소스 소유권(Ownership) 충돌
+* **🚨 증상:** `metrics-server` Helm 설치 시 `invalid ownership metadata` 에러 발생 및 설치 중단.
+* **원인:** K3s 설치 시 기본 포함된 `metrics-server` 리소스들이 Helm 소유권 메타데이터(`managed-by: Helm`, `release-name` 등) 없이 클러스터에 존재하여 Helm이 제어권을 가져오지 못함.
+* **해결 방법:** `kube-system` 네임스페이스 내 기존 `metrics-server` 관련 리소스(Deployment, SA, ClusterRole 등)를 수동으로 일괄 삭제 후 Helm으로 재설치.
+* **교훈:** Helm으로 설치하기 전에는 항상 기존에 수동으로 설치된 리소스가 있는지 미리 조회(`kubectl get all`)하여 충돌을 예방해야 한다.
+
+### 2. MetalLB IP 할당 충돌 및 Pending 현상
+* **🚨 증상:** ArgoCD 서비스 IP를 232로 변경하려 했으나 서비스가 `Pending` 상태에 빠짐.
+* **원인:** 1. MetalLB v0.13+ 부터 `spec.loadBalancerIP`와 `annotation`의 동시 사용이 금지됨.
+  2. 할당하려던 232 IP가 이미 Grafana에 의해 선점된 상태.
+* **해결 방법:** Grafana IP를 231로 이동시키고, ArgoCD의 `spec.loadBalancerIP` 필드를 삭제한 뒤 `metallb.universe.tf/loadBalancerIPs: "192.168.10.232"` 어노테이션만 사용하여 재생성.
+* **교훈:** MetalLB 최신 버전에서는 어노테이션으로만 IP를 지정해야 하며, 배포 전 `kubectl get svc`로 타 서비스의 IP 선점 여부를 반드시 확인해야 한다.
+
+### 3. Metrics API Not Available 및 HPA 동작 불가
+* **🚨 증상:** `kubectl top nodes` 실행 시 `Metrics API not available` 에러가 발생하며 HPA가 동작하지 않음.
+* **원인:** K3s의 엄격한 보안 설정으로 인해 `metrics-server`에 `--kubelet-insecure-tls` 옵션이 누락되었으며, 오래된 EndpointSlice 잔존 및 Service Selector 불일치.
+* **해결 방법:** `metrics-server` Deployment에 `--kubelet-insecure-tls` 옵션을 패치하고, 잔존 EndpointSlice 삭제 후 Service Selector를 `k8s-app: metrics-server`로 정확히 일치시킴.
+* **교훈:** 경량화된 K3s 로컬 환경에서는 명시적인 TLS 우회 설정이 필수적이며, Service와 Deployment 연결 시 Selector 레이블 관리에 주의해야 한다.
+
 ---
 
-## Application Layer
- 
+## 📌 B. CI/CD 파이프라인 및 ArgoCD
+
+### 4. Helm 차트 필수 어노테이션 누락으로 인한 동기화 실패
+* **🚨 증상:** GitLab에 push된 Helm 차트가 ArgoCD에서 정상 동기화되지 않음.
+* **원인:** 로컬 작업본과 원격 레포지토리 간 설정 불일치로 필수 어노테이션 누락.
+* **해결 방법:** 차트 내 Secret 어노테이션 추가 후 Git Push 재진행, ArgoCD 강제 Refresh 및 Sync 수행.
+* **교훈:** 클러스터를 바꾸고 싶다면, 먼저 Git을 바꿔야 한다.
+
+### 5. ArgoCD `ApplicationSet` CRD 누락 및 접속 장애
+* **🚨 증상:** `argocd-applicationset-controller`가 `CrashLoopBackOff`에 빠지고, `no matches for kind "ApplicationSet"` 에러 발생. 외부 IP 접속도 불가능.
+* **원인:** 클러스터 내에 `ApplicationSet`을 정의하는 CRD(Custom Resource Definition)가 누락됨. IP 변경으로 인한 외부 라우팅 차단.
+* **해결 방법:** ArgoCD 표준 설치 매니페스트를 재적용하여 CRD를 강제 생성하고, `kubectl port-forward`를 통해 외부 접속 허용.
+* **교훈:** 파드 다운 현상보다 상세 로그(`no matches for kind`) 확인이 원인 파악의 핵심이며, 커스텀 컨트롤러는 CRD가 선행되어야 동작함을 명심해야 한다.
+
+### 6. 인프라 의존성(CRD) 및 스토리지(PVC) 누락으로 인한 파드 Pending
+* **🚨 증상:** ArgoCD 배포 중 `ServiceMonitor` 관련 API 에러 발생. DB(MySQL, Redis) 파드가 `PVC not found` 로그와 함께 10분 이상 `Pending`됨.
+* **원인:** Prometheus CRD 선행 설치 누락 및 StatefulSet이 요구하는 명칭의 PVC 자동/수동 생성 누락.
+* **해결 방법:** `kube-prometheus-stack` 헬름 차트를 선행 설치하여 CRD를 확보하고, `local-path` 스토리지를 사용하는 PVC를 수동으로 생성하여 바인딩.
+* **교훈:** 앱 배포 전 의존하는 인프라(모니터링 스택) 준비가 선행되어야 하며, StatefulSet의 스토리지 할당 전략(자동 vs 수동)을 명확히 설계해야 한다.
+
+### 7. GitLab Runner DooD 권한 거부 (Permission Denied)
+* **🚨 증상:** CI 파이프라인에서 도커 서비스 타임아웃 및 `mount: permission denied` 에러 발생.
+* **원인:** `docker-compose.yml`은 DooD를 요구하나, 정작 호스트 Runner의 `config.toml`에서 도커 소켓 볼륨 마운트를 허용하지 않음.
+* **해결 방법:** Runner의 `config.toml`에 `"/var/run/docker.sock:/var/run/docker.sock"` 볼륨을 추가하고, CI 변수에 `DOCKER_HOST: "unix:///var/run/docker.sock"` 명시.
+* **교훈:** CI Runner는 보안상 외부 마운트를 기본 차단한다. 실행 컨테이너 환경보다 호스트(Runner)의 상위 권한 설정을 먼저 점검해야 한다.
+
+### 8. Docker API 버전 불일치 에러
+* **🚨 증상:** 이미지 빌드 시 `client version 1.43 is too old. Minimum supported API version is 1.44` 에러 발생.
+* **원인:** `.gitlab-ci.yml`의 Docker 이미지는 `24.0`이나, 호스트 Docker Daemon 버전이 더 높아 API 규격이 맞지 않음.
+* **해결 방법:** CI 이미지 버전을 `docker:27`로 업그레이드.
+* **교훈:** CI 환경과 인프라 구동 환경의 버전을 세밀하게 동기화해야 한다.
+
+### 9. 컨테이너 레지스트리 포트 누락 (404 Not Found)
+* **🚨 증상:** GitLab Push 후 이미지 빌드 시 Registry 주소에서 `404 Not Found` 에러 발생.
+* **원인:** GitLab Registry가 5050 포트를 사용 중이나, `.gitlab-ci.yml`의 `REGISTRY` 변수에 포트를 명시하지 않음.
+* **해결 방법:** 변수값을 `192.168.10.100:5050`으로 수정.
+* **교훈:** 인프라 통신에서 404는 "파일이 없다"가 아니라 "해당 IP:PORT에 서비스가 없다"는 의미로 해석해야 한다.
+
+### 10. 존재하지 않는 이미지 태그 참조
+* **🚨 증상:** `Failed to pull image ... not found` 에러.
+* **원인:** 빌드 실패했던 커밋 SHA 태그가 `values.yaml`에 남아 있어, 존재하지 않는 이미지를 Pull 시도함.
+* **해결 방법:** Registry에 실제 존재하는 정상 태그로 `values.yaml`을 수동 수정 후 커밋 & ArgoCD 동기화.
+* **교훈:** GitOps 환경에서는 Manifest가 참조하는 이미지 태그의 실제 존재 여부를 꼼꼼히 관리해야 한다.
+
+### 11. Private Registry 연동 시 containerd 인코딩 에러
+* **🚨 증상:** 이미지 Pull 시 `grpc: error while marshaling: string field contains invalid UTF-8` 발생.
+* **원인:** K3s `registries.yaml`에 PAT(토큰)를 평문으로 넣었을 때 특수문자를 처리하지 못함. 토큰만 Base64로 인코딩해도 실패함.
+* **해결 방법:** Docker config 형식과 동일하게 `username:password` 전체를 Base64로 인코딩하여 `auth` 필드에 적용.
+* **교훈:** 설정 파일에서 인코딩 에러가 나면 데이터의 '값'뿐만 아니라 요구하는 '데이터 포맷(형식)' 자체를 의심해야 한다.
+
+### 12. Private Registry JWT 토큰 403 Forbidden 에러
+* **🚨 증상:** `failed to fetch anonymous token... 403 Forbidden` 에러 발생.
+* **원인:** `registries.yaml` 내 `auth` 설정 누락으로 인해 containerd가 익명 토큰을 요청하여 거부됨.
+* **해결 방법:** `registries.yaml`에 Base64로 인코딩된 인증 정보를 명시.
+* **교훈:** HTTP Registry와 JWT 인증 조합 시 K3s 레벨의 명시적 인증 설정이 필수적이다.
+
+### 13. ArgoCD Secret 덮어쓰기 및 Health Probe 불일치 (CrashLoopBackOff)
+* **🚨 증상:** `auth-service` Pod 무한 재시작, Probe 404 실패, DB `Access denied` 에러 동시 발생.
+* **원인:** 1. ArgoCD Sync 시 `dropx-secret`이 `REPLACE_ME`로 초기화됨.
+  2. Helm chart의 Probe 경로(`/health`)와 실제 FastAPI 코드 경로(`/health/live`)가 다름.
+  3. CI 파이프라인이 자동 실행되며 무한 태그 덮어쓰기 발생.
+* **해결 방법:** ArgoCD에 `RespectIgnoreDifferences=true` 옵션 적용, Secret JSON 패치 수동 복구, Helm Probe 경로 일치, CI deploy 단계를 `manual`로 변경.
+* **교훈:** Secret 관리는 External Secrets 도입을 검토하고, 코드(FastAPI)와 인프라 명세(Helm) 간의 엔드포인트 동기화를 철저히 확인해야 한다.
+
 ---
- 
-### ISSUE-001 · GET /api/orders 500 Internal Server Error
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **서비스** | order-service |
-| **엔드포인트** | `GET /api/orders` |
-| **심각도** | Critical |
-| **발생 조건** | 유효한 JWT를 포함한 모든 요청 |
- 
-**증상**
- 
-```
-HTTP/1.1 500 Internal Server Error
-```
- 
-정상 토큰을 담아 요청해도 500이 반환되고 서비스 로그에 JWT 디코딩 예외가 출력됐다.
- 
-**원인**
- 
-`Authorization` 헤더를 직접 파싱하는 방식으로 구현되어 `"Bearer eyJ..."` 전체 문자열이 `jose.jwt.decode()`에 전달됐다. `python-jose`는 순수 토큰 문자열만 허용하므로 디코딩 단계에서 예외가 발생했다.
- 
-```python
-# 문제 코드
-token = request.headers.get("Authorization")  # "Bearer eyJ..." 전체
-payload = jose.jwt.decode(token, SECRET_KEY, algorithms=["HS256"])  # 예외
-```
- 
-**해결**
- 
-`HTTPBearer` 의존성을 통해 Bearer 접두사를 제거한 순수 토큰만 추출하도록 수정했다.
- 
-```python
-credentials = await security(request)
-token = credentials.credentials  # 순수 토큰만 추출
-payload = jose.jwt.decode(token, settings.SECRET_KEY, algorithms=["HS256"])
-```
- 
-**재발 방지**
- 
-- 모든 서비스에서 JWT 추출은 반드시 `HTTPBearer` 의존성을 통해 처리한다.
-- `python-jose`는 `Bearer` 접두사를 자동으로 제거하지 않는다. PyJWT와 혼동 주의.
- 
----
- 
-### ISSUE-002 · GET /api/orders 인증 미적용
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **서비스** | order-service |
-| **엔드포인트** | `GET /api/orders` |
-| **심각도** | Critical |
-| **발생 조건** | 토큰 없이 엔드포인트 호출 |
- 
-**증상**
- 
-인증 없이 `GET /api/orders`를 호출했을 때 200 응답과 함께 전체 주문 목록이 반환됐다. 타 사용자 주문까지 노출되는 상태였다.
- 
-**원인**
- 
-라우트 핸들러에 `Depends(get_current_user)`가 누락되어 있었고, `WHERE user_id = ?` 필터 없이 전체 주문을 조회했다.
- 
-```python
-# 문제 코드
-@router.get("/orders")
-async def list_orders(db: AsyncSession = Depends(get_db)):
-    stmt = select(Order)  # 전체 주문 반환
-```
- 
-**해결**
- 
-인증 의존성 추가 및 본인 주문만 조회하도록 필터를 적용했다.
- 
-```python
-@router.get("/orders")
-async def list_orders(
-    current_user: dict = Depends(get_current_user),
-    db: AsyncSession = Depends(get_db),
-):
-    stmt = select(Order).where(Order.user_id == current_user["sub"])
-```
- 
-**재발 방지**
- 
-- 라우트 추가 시 `Depends(get_current_user)` 포함 여부를 코드 리뷰 체크리스트 항목으로 관리한다.
-- 인증 누락은 정적 분석으로 감지되지 않으므로 반드시 통합 테스트로 검증해야 한다.
- 
----
- 
-### ISSUE-003 · 트랜잭션 순서 역전 — 데이터 정합성 오류
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **서비스** | order-service |
-| **엔드포인트** | `POST /api/orders` |
-| **심각도** | Critical |
-| **발생 조건** | 주문 생성 중 Redis 오류 발생 시 |
- 
-**증상**
- 
-Redis 오류 발생 시 DB에는 주문이 기록됐으나 재고는 차감되지 않은 상태로 남았다. 반복 시 실제 재고보다 많은 주문이 생성될 수 있었다.
- 
-**원인**
- 
-`db.commit()`이 `redis.decrby()` 보다 먼저 실행됐다. Redis 작업 실패 시 이미 커밋된 DB를 롤백할 수 없는 구조였다.
- 
-```python
-# 문제 코드 — 잘못된 실행 순서
-await db.commit()                    # 1. DB 먼저 커밋
-await redis.decrby(key, quantity)    # 2. 이후 Redis 차감 → 실패 시 DB 롤백 불가
-```
- 
-**해결**
- 
-Redis 차감을 선행하고 성공 시에만 DB를 커밋하도록 순서를 재정렬했다.
- 
-```python
-# 수정 코드 — 올바른 실행 순서
-await redis.decrby(stock_key, quantity)  # 1. Redis 먼저
-await db.commit()                        # 2. 성공 시에만 커밋
-```
- 
-**재발 방지**
- 
-- 멀티 스토리지 트랜잭션에서는 롤백 가능한 작업(Redis)을 먼저, 롤백 불가한 작업(DB commit)을 나중에 배치한다.
- 
----
- 
-### ISSUE-004 · Redis 재고 롤백 누락
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **서비스** | order-service |
-| **엔드포인트** | `POST /api/orders` |
-| **심각도** | High |
-| **발생 조건** | 주문 생성 중 DB 오류 발생 시 |
- 
-**증상**
- 
-주문 실패 후 Redis 재고 수량이 차감된 채 유지됐다. 반복 실패 시 실제 재고 없이 재고 숫자가 소진되는 상태로 수렴했다.
- 
-**원인**
- 
-`except` 블록에서 `db.rollback()`만 수행하고 Redis 재고 복구 로직이 없었다.
- 
-```python
-# 문제 코드
-except Exception:
-    await db.rollback()
-    # Redis 재고 복구 없음 → 재고 영구 소실
-    raise
-```
- 
-**해결**
- 
-DB 롤백 시 Redis `incrby`로 재고를 복구하고, Redis 복구 자체가 실패하는 경우도 별도 로깅하도록 처리했다.
- 
-```python
-except Exception as e:
-    await db.rollback()
-    try:
-        await redis.incrby(stock_key, quantity)
-    except Exception as redis_err:
-        logger.error(f"Redis rollback failed: {redis_err}")
-    raise HTTPException(status_code=500, detail="Order creation failed")
-```
- 
-**재발 방지**
- 
-- Redis와 DB를 함께 쓰는 구조에서는 각 작업의 실패 경로마다 보상 로직을 명시적으로 작성한다.
-- Redis 복구 실패는 silent fail하기 쉬우므로 반드시 별도 로깅 처리가 필요하다.
- 
----
- 
-### ISSUE-005 · 재고 키 불일치 — 사이즈 정규화 누락
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **서비스** | order-service |
-| **엔드포인트** | `POST /api/orders` |
-| **심각도** | Medium |
-| **발생 조건** | `"l"`, `" L "`, `"L"` 등 소문자/공백 포함 사이즈 입력 시 |
- 
-**증상**
- 
-동일 사이즈 입력임에도 Redis 재고 키가 달라 재고 차감이 올바르게 이뤄지지 않았다. `stock:1:L`과 `stock:1:l`이 별개의 키로 취급됐다.
- 
-**원인**
- 
-주문 요청에서 받은 `size` 값을 정규화 없이 그대로 Redis 키에 사용했다.
- 
-```python
-# 문제 코드
-stock_key = f"stock:{product_id}:{order_in.size}"  # 입력값 그대로 사용
-```
- 
-**해결**
- 
-Redis 키 생성 전 `strip().upper()`로 정규화했다.
- 
-```python
-size = order_in.size.strip().upper()
-stock_key = f"stock:{product_id}:{size}"
-```
- 
-**재발 방지**
- 
-- 외부 입력값을 스토리지 키로 사용할 때는 입력 단계(Pydantic validator)와 서비스 레이어 양쪽에서 정규화를 적용한다.
- 
----
- 
-## Infrastructure Layer
- 
----
- 
-### ISSUE-006 · MetalLB spec.loadBalancerIP 거부
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **컴포넌트** | MetalLB v0.13+ |
-| **심각도** | High |
-| **발생 조건** | Service 생성 시 `spec.loadBalancerIP` 필드 사용 |
- 
-**증상**
- 
-Service에 `spec.loadBalancerIP`를 지정해도 External IP가 할당되지 않고 `<pending>` 상태가 지속됐다.
- 
-```bash
-kubectl get svc -n dropx
-# NAME           TYPE           CLUSTER-IP    EXTERNAL-IP   PORT(S)
-# auth-service   LoadBalancer   10.43.12.34   <pending>     8000:30001/TCP
-```
- 
-**원인**
- 
-MetalLB v0.13부터 `spec.loadBalancerIP`는 deprecated 처리됐다. annotation 방식으로 전환됐으나 기존 방식으로 설정했다.
- 
-**해결**
- 
-`spec.loadBalancerIP`를 제거하고 annotation만 사용하도록 수정했다.
- 
-```yaml
-# 문제 설정 — 사용 금지
-spec:
-  type: LoadBalancer
-  loadBalancerIP: 192.168.10.231  # ❌ deprecated
- 
-# 올바른 설정 — annotation only
-metadata:
-  annotations:
-    metallb.universe.tf/loadBalancerIPs: 192.168.10.231  # ✅
-spec:
-  type: LoadBalancer
-  # loadBalancerIP 필드 완전 제거
-```
- 
-**재발 방지**
- 
-- MetalLB v0.13+ 에서는 `spec.loadBalancerIP`와 annotation을 혼용하는 것도 거부된다. annotation만 단독으로 사용해야 한다.
-- Helm values.yaml에서 `loadBalancerIP` 필드가 포함되지 않도록 템플릿을 점검한다.
- 
----
- 
-### ISSUE-007 · ArgoCD imageTag 미동기화
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **컴포넌트** | ArgoCD · GitLab CI |
-| **심각도** | High |
-| **발생 조건** | CI 파이프라인 완료 후에도 이전 이미지로 배포되는 경우 |
- 
-**증상**
- 
-GitLab CI에서 새 이미지를 빌드하고 push했음에도 ArgoCD가 이전 `imageTag`로 배포를 유지했다.
- 
-**원인**
- 
-`sed`로 `values.yaml`의 `imageTag`를 업데이트한 후 Git commit·push를 하지 않았거나, commit 메시지에 `[skip ci]`가 누락되어 무한 파이프라인이 트리거됐다.
- 
-```bash
-# 문제 — push 누락 또는 [skip ci] 누락
-sed -i "s/imageTag:.*/imageTag: $IMAGE_TAG/" helm/$SERVICE/values.yaml
-git add . && git commit -m "update imageTag"
-# git push 없음 → ArgoCD가 변경 감지 불가
-```
- 
-**해결**
- 
-commit 후 반드시 push하고, `[skip ci]` 태그를 추가해 재귀 트리거를 방지했다.
- 
-```bash
-sed -i "s/imageTag:.*/imageTag: $IMAGE_TAG/" helm/$SERVICE/values.yaml
-git config user.email "ci@dropx.io"
-git config user.name "DropX CI"
-git add helm/*/values.yaml
-git commit -m "ci: update imageTag to $IMAGE_TAG [skip ci]"
-git push origin $CI_COMMIT_BRANCH  # push 필수
-```
- 
-**재발 방지**
- 
-- CI deploy stage에서 `git push` 성공 여부를 exit code로 검증한다.
-- ArgoCD App의 Sync 상태를 파이프라인 완료 후 폴링으로 확인하는 단계를 추가한다.
- 
----
- 
-## Load Test & Validation
- 
----
- 
-### ISSUE-008 · p95 응답시간 200ms 초과
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **컴포넌트** | product-service · order-service |
-| **심각도** | High |
-| **발생 조건** | k6 5,000 VU 부하 구간 |
- 
-**증상**
- 
-k6 부하 테스트에서 VU가 3,000을 초과하는 시점부터 p95 응답시간이 200ms를 초과했다.
- 
-```
-✗ p(95) < 200ms
-  ↳ 34% — ✓ 18234 / ✗ 9443
-```
- 
-**원인**
- 
-두 가지 병목이 복합적으로 작용했다.
- 
-1. **DB 커넥션 풀 고갈** — SQLAlchemy async 세션의 `pool_size`가 기본값(5)으로 설정되어 있어 고부하 시 커넥션 대기가 발생했다.
-2. **캐시 미적용 구간** — Product Service의 상품 상세 조회가 매 요청마다 DB를 hit하고 있었다.
- 
-**해결**
- 
-```python
-# 1. DB 커넥션 풀 확장
-engine = create_async_engine(
-    DATABASE_URL,
-    pool_size=20,
-    max_overflow=10,
-    pool_timeout=30,
-)
- 
-# 2. Cache-First 전략 적용
-async def get_product(product_id: int):
-    cache_key = f"product:{product_id}"
-    cached = await redis.get(cache_key)
-    if cached:
-        return json.loads(cached)
-    product = await db_fetch(product_id)
-    await redis.setex(cache_key, 300, json.dumps(product))
-    return product
-```
- 
-**재발 방지**
- 
-- 부하 테스트 전 DB 커넥션 풀 설정을 예상 VU 기준으로 사전 산정한다.
-- 조회 빈도가 높은 엔드포인트는 반드시 캐시 레이어를 거치도록 설계한다.
- 
----
- 
-### ISSUE-009 · 고부하 환경 재고 음수 발생
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **컴포넌트** | order-service · Redis |
-| **심각도** | Critical |
-| **발생 조건** | 동일 상품·사이즈에 대한 동시 주문 폭주 |
- 
-**증상**
- 
-k6 고부하 구간에서 재고가 0임에도 주문이 생성되며 재고가 음수로 진입했다.
- 
-```
-재고 최솟값 관측: -14
-재고 음수 발생 건수: 23건 (5,000 VU / 5분 구간)
-```
- 
-**원인**
- 
-재고 잔량 확인(GET)과 차감(DECRBY)이 별도 명령으로 분리되어 있어 두 연산 사이에 다른 요청이 개입하는 레이스 컨디션이 발생했다.
- 
-```python
-# 문제 코드 — GET과 DECRBY 사이에 경쟁 조건 존재
-stock = await redis.get(stock_key)
-if int(stock) < quantity:
-    raise HTTPException(status_code=409, detail="Out of stock")
-await redis.decrby(stock_key, quantity)  # 이 사이에 다른 요청이 차감 가능
-```
- 
-**해결**
- 
-Lua 스크립트로 잔량 확인과 차감을 단일 atomic 연산으로 묶었다.
- 
-```python
-LUA_DEDUCT_STOCK = """
-local stock = tonumber(redis.call('GET', KEYS[1]))
-if stock == nil or stock < tonumber(ARGV[1]) then
-    return -1
-end
-return redis.call('DECRBY', KEYS[1], ARGV[1])
-"""
- 
-result = await redis.eval(LUA_DEDUCT_STOCK, 1, stock_key, quantity)
-if result == -1:
-    raise HTTPException(status_code=409, detail="Out of stock")
-```
- 
-**재발 방지**
- 
-- 재고 차감 로직은 반드시 Redis Lua 스크립트 또는 `WATCH`/`MULTI`/`EXEC` 트랜잭션으로 원자성을 보장한다.
-- 부하 테스트 완료 후 `redis.get(stock_key)` 값이 0 미만인지 검증하는 assertion을 k6 teardown에 추가한다.
- 
----
- 
-### ISSUE-010 · Pod 강제 종료 후 트래픽 단절
- 
-| 항목 | 내용 |
-|------|------|
-| **상태** | 🟢 해결 완료 |
-| **컴포넌트** | order-service · k3s |
-| **심각도** | High |
-| **발생 조건** | `kubectl delete pod` 강제 종료 후 재스케줄링 구간 |
- 
-**증상**
- 
-Pod를 강제 종료하면 새 Pod가 Ready 상태가 되기 전까지 약 20~30초간 해당 서비스로의 요청이 503으로 반환됐다.
- 
-```
-✗ http_req_failed
-  ↳ 503 Service Unavailable (재스케줄링 구간 중 발생)
-```
- 
-**원인**
- 
-Readiness Probe가 설정되지 않아 새 Pod가 실제로 요청을 처리할 준비가 되기 전에 Service가 트래픽을 라우팅했다. 또한 Liveness Probe 미설정으로 비정상 Pod가 즉시 교체되지 않았다.
- 
-**해결**
- 
-각 서비스 Helm Chart에 Liveness/Readiness Probe를 추가했다.
- 
-```yaml
-# helm/order-service/values.yaml
-livenessProbe:
-  httpGet:
-    path: /health
-    port: 8000
-  initialDelaySeconds: 10
-  periodSeconds: 10
-  failureThreshold: 3
- 
-readinessProbe:
-  httpGet:
-    path: /health
-    port: 8000
-  initialDelaySeconds: 5
-  periodSeconds: 5
-  failureThreshold: 3
-```
- 
-```python
-# app/main.py — health check 엔드포인트 추가
-@app.get("/health")
-async def health():
-    return {"status": "ok"}
-```
- 
-**재발 방지**
- 
-- 모든 서비스에 `/health` 엔드포인트를 표준으로 구현하고 Helm Chart 템플릿에 Probe를 기본 포함시킨다.
-- Pod Fault Tolerance 검증은 부하 테스트 중 `kubectl delete pod`를 실행하여 에러율이 임계치(1%) 이하인지 k6 결과로 확인한다.
- 
----
- 
-## 이슈 요약
- 
-| ID | 레이어 | 심각도 | 상태 | 한 줄 요약 |
-|----|--------|--------|------|------------|
-| ISSUE-001 | Application | Critical | 🟢 | JWT Bearer 접두사 미제거로 500 발생 |
-| ISSUE-002 | Application | Critical | 🟢 | GET /orders 인증 미적용 — 전체 주문 노출 |
-| ISSUE-003 | Application | Critical | 🟢 | DB commit → Redis decrby 순서 역전 |
-| ISSUE-004 | Application | High | 🟢 | Redis 재고 롤백 누락 |
-| ISSUE-005 | Application | Medium | 🟢 | 사이즈 정규화 미처리로 키 불일치 |
-| ISSUE-006 | Infrastructure | High | 🟢 | MetalLB v0.13+ spec.loadBalancerIP deprecated |
-| ISSUE-007 | Infrastructure | High | 🟢 | ArgoCD imageTag 미동기화 — push 누락 |
-| ISSUE-008 | Load Test | High | 🟢 | p95 > 200ms — DB 풀 고갈 + 캐시 미적용 |
-| ISSUE-009 | Load Test | Critical | 🟢 | 동시성 레이스 컨디션으로 재고 음수 발생 |
-| ISSUE-010 | Load Test | High | 🟢 | Probe 미설정으로 Pod 재스케줄링 중 503 |
- 
----
- 
-<div align="center">
- 
-모든 이슈 해결 완료 · 최종 검증: p95 ≤ 200ms · 재고 음수 0건 · Pod 장애 내성 확인
+
+## 📌 C. 애플리케이션 및 데이터베이스 (Backend & DB)
+
+### 14. CronJob Helm Chart 변수 참조 오류 (ImagePullBackOff)
+* **🚨 증상:** `consistency-checker` CronJob 파드가 `ImagePullBackOff`로 실행 불가.
+* **원인:** `cronjob.yaml`에서 존재하지 않는 `{{ .Values.global.imageTag }}` 변수를 참조하여 태그 값이 비어버림.
+* **해결 방법:** `{{ .Values.orderService.imageTag }}`로 참조 경로를 정확하게 수정.
+* **교훈:** Helm Template 작성 시 `values.yaml` 구조와의 완벽한 맵핑 매칭 확인이 필요하다.
+
+### 15. Ingress 라우팅 경로와 애플리케이션 Prefix 불일치
+* **🚨 증상:** 로그인/회원가입 API 호출 시 Pod는 정상이나 Ingress 단에서 404 에러 반환.
+* **원인:** Ingress는 `/api/signup` 등 개별 경로로 설정되었으나, FastAPI 로직은 `/api/auth` prefix 라우터를 사용함.
+* **해결 방법:** Ingress 설정의 Path를 `/api/auth` Prefix 기반으로 라우팅되도록 수정.
+* **교훈:** 백엔드 코드의 라우터 구조가 변경되면 앞단의 인프라 라우팅(Ingress) 명세도 반드시 함께 업데이트 되어야 한다.
+
+### 16. order-service 라우터 참조 구조 오류 (ImportError)
+* **🚨 증상:** `order-service` 파드 배포 직후 `cannot import name 'router'` 에러로 기동 실패.
+* **원인:** `order.py`에 `router` 객체 정의가 누락되었고 잘못된 종속성이 꼬여 있어 Main 로드가 실패함. DB 테이블 스키마 누락 문제도 동반됨.
+* **해결 방법:** `order.py` 전체 재구현(APIRouter, Redis Lua, MySQL 트랜잭션 로직 통합). 누락된 DB `updated_at` 컬럼 추가.
+* **교훈:** 백엔드의 완성은 단순한 로직 구현이 아닌, API 라우터 정의부터 DB 스키마에 이르는 전체 데이터 흐름의 정합성이 맞아야 한다.
+
+### 17. 존재하지 않는 모듈 Import로 인한 Pod 기동 실패
+* **🚨 증상:** `ImportError: cannot import name 'redis_operation_duration'` 발생으로 Pod 기동 불가.
+* **원인:** 코드 병합 중 존재하지 않는 Metrics 심볼을 Import 시도했으며, Prometheus 라벨명 불일치 존재.
+* **해결 방법:** 불필요한 Import 제거 및 라벨명을 스펙에 맞게 수정(`result` → `status`).
+* **교훈:** 파이썬 환경에서는 존재하지 않는 참조를 시도하는 즉시 서비스 전체가 마비되므로 Import 검증에 주의해야 한다.
+
+### 18. DB 스키마와 Pydantic 모델 불일치 (500 Internal Server Error)
+* **🚨 증상:** 주문 목록 조회 API 호출 시 500 에러 반환.
+* **원인:** `orders` 테이블에는 `updated_at` 컬럼이 없었으나, FastAPI 응답 스키마(Pydantic)에서는 해당 필드를 필수로 강제하고 있었음.
+* **해결 방법:** MySQL 테이블에 `updated_at` 컬럼을 추가하고, Pydantic 모델에서 해당 필드를 `Optional`로 완화 처리함.
+* **교훈:** DB 테이블 구조가 애플리케이션 코드(Schema)의 요구사항을 충족시키지 못하면 즉각적인 500 에러로 직결된다.
