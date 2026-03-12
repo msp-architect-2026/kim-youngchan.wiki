@@ -70,9 +70,9 @@ graph LR
 3. [재고 동시성 제어](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%EB%8F%99%EC%8B%9C%EC%84%B1-%EC%A0%9C%EC%96%B4) - Redis Lua Script 설계
 
 ###  배포
-1. [CI/CD](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%A4%EC%A0%9C-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) - 파이프라인 구축 및 
+1. [CI/CD](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%A4%EC%A0%9C-CI-CD-%ED%8C%8C%EC%9D%B4%ED%94%84%EB%9D%BC%EC%9D%B8) - 파이프라인 구축
 2. [매니패스트 적용](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A7%A4%EB%8B%88%ED%8E%98%EC%8A%A4%ED%8A%B8-%EC%A0%81%EC%9A%A9-%EC%88%9C%EC%84%9C) - Argocd 연동 전 매니페스트 수동 배포 가이드
-
+3. [배포 절차](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%A4%EC%A0%9C-%EB%B0%B0%ED%8F%AC-%EC%A0%88%EC%B0%A8) - GitOps
 ###  기술 문서
 1. [API 명세서](https://github.com/msp-architect-2026/kim-youngchan/wiki/API-%EB%AA%85%EC%84%B8%EC%84%9C) - 엔드포인트
 2. [ERD 및 데이터 모델](https://github.com/msp-architect-2026/kim-youngchan/wiki/ERD-%EB%B0%8F-%EB%8D%B0%EC%9D%B4%ED%84%B0-%EB%AA%A8%EB%8D%B8%EB%A7%81) - DB 모델링
