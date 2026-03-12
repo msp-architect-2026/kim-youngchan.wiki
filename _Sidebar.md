@@ -160,7 +160,6 @@
  
 **Grafana**
 * [Grafana 대시보드](https://github.com/msp-architect-2026/kim-youngchan/wiki/Grafana-%EB%8C%80%EC%8B%9C%EB%B3%B4%EB%93%9C)
-* [재고 현황 패널](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%9E%AC%EA%B3%A0-%ED%98%84%ED%99%A9-%ED%8C%A8%EB%84%90)
  
 **Alert**
 * [Alert 정책](https://github.com/msp-architect-2026/kim-youngchan/wiki/Alert-%EC%A0%95%EC%B1%85)
