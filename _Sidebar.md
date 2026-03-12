@@ -216,16 +216,17 @@
 ---
  
 <details>
-<summary>📝 <b>회고 & 릴리즈</b></summary>
+<summary>📝 <b>회고 & 회의록</b></summary>
 <br>
  
 **Phase별 회고**
 * [Phase 1 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-1-%ED%9A%8C%EA%B3%A0)
 * [Phase 2 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-2-%ED%9A%8C%EA%B3%A0)
 * [Phase 3 회고](https://github.com/msp-architect-2026/kim-youngchan/wiki/Phase-3-%ED%9A%8C%EA%B3%A0)
- 
-**릴리즈 노트**
-* [v1.0.0 릴리즈](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A6%B4%EB%A6%AC%EC%A6%88-%EB%85%B8%ED%8A%B8)
+* [Phase 4 회고]()
+* [Phase 5 회고]()
+* [Phase 6 회고]()
+
  
 **멘토링 & 회의록**
 * [1주차 1차 멘토링](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EB%A9%98%ED%86%A0%EB%A7%81)
