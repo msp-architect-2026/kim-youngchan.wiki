@@ -1,7 +1,7 @@
 **🚀 DropX Wiki**
 
 ### ✨ 프로젝트 소개
-* [[프로젝트 개요](https://claude.ai/chat/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)](프로젝트-개요)
+* [프로젝트 개요](https://claude.ai/chat/%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8-%EA%B0%9C%EC%9A%94)
 * [[기술 스택](https://claude.ai/chat/%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](기술-스택)
 * [[설치 가이드](https://claude.ai/chat/%EC%84%A4%EC%B9%98-%EA%B0%80%EC%9D%B4%EB%93%9C)](설치-가이드)
 * [[목표](https://claude.ai/chat/%EB%AA%A9%ED%91%9C)](목표)
