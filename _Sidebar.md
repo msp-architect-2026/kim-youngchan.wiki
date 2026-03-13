@@ -179,7 +179,7 @@
 * [Alert 정책](https://github.com/msp-architect-2026/kim-youngchan/wiki/Alert-%EC%A0%95%EC%B1%85)
  
 **부하 테스트**
-* [k6 시나리오 설계](https://github.com/msp-architect-2026/kim-youngchan/wiki/k6-%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-%EC%84%A4%EA%B3%84)
+* [k6 시나리오 설계](https://github.com/msp-architect-2026/kim-youngchan/wiki/k6-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8-%ED%99%98%EA%B2%BD%EC%A4%80%EB%B9%84)
 * [Scenario A: 로직 및 리소스 검증](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-a.-%EB%A1%9C%EC%A7%81-%EA%B2%80%EC%A6%9D)
 * [Scenario B: 재고 소진 및 정합성](https://github.com/msp-architect-2026/kim-youngchan/wiki/Scenario-B-%EC%9E%AC%EA%B3%A0-%EC%86%8C%EC%A7%84-%EB%B0%8F-%EC%A0%95%ED%95%A9%EC%84%B1)
 * [Scenario C: 최대 부하 및 5000 VU](https://github.com/msp-architect-2026/kim-youngchan/wiki/%EC%8B%9C%EB%82%98%EB%A6%AC%EC%98%A4-C.)
