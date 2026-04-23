@@ -25,26 +25,6 @@
 
 ---
 
-## 🧭 프로젝트 진행방향
-
-```mermaid
-graph LR
-    A[ 1<br/>인프라 구축] --> B[ 2<br/>데이터 계층]
-    B --> C[ 3<br/>비즈니스 로직 개발]
-    C --> D[ 4<br/>GitOps]
-    D --> E[ 5<br/>모니터링]
-    E --> F[ 6<br/>부하 테스트]
-    
-    style A fill:#e1f5ff
-    style B fill:#fff4e1
-    style C fill:#ffe1f5
-    style D fill:#f5e1ff
-    style E fill:#e1ffe1
-    style F fill:#ffe1e1
-```
-
----
-
 ## 📊 핵심 메트릭 목표
 
 | 메트릭 | 목표 | 측정 방법 |
