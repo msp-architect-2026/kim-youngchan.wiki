@@ -148,17 +148,16 @@ Details:
 ## Slack Webhook 설정
 
 1. https://api.slack.com/apps 접속
+<img width="924" height="988" alt="image" src="https://github.com/user-attachments/assets/fbb47d18-9480-4e34-a5f8-ae7a35be91c9" />
+
 2. **Create New App** → **From scratch**
 3. **Incoming Webhooks** 활성화
 4. **Add New Webhook to Workspace** → 채널 선택
 5. Webhook URL 복사
-```yaml
-# prometheus-values.yaml
-alertmanager:
-  config:
-    global:
-      slack_api_url: 'https://hooks.slack.com/services/T.../B.../...'
-```
+<img width="809" height="874" alt="image" src="https://github.com/user-attachments/assets/bec592e5-fe69-4a8b-893e-90adf6a3648d" />
+<br>
+<img width="674" height="577" alt="image" src="https://github.com/user-attachments/assets/36ca75cd-6eee-458a-940c-e5899383c414" />
+
 
 ---
 
