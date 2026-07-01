@@ -284,21 +284,3 @@ git commit -m "Add sealed secret"
 | **Sealed Secrets** | ✅ | External Secrets 검토 | AWS Secrets Manager 연동 |
 
 ---
-
-## 📚 관련 문서
-
-**설계 문서:**
-- [[전체 아키텍처](https://claude.ai/chat/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](전체-아키텍처)
-- [[리소스 예산 계획](https://claude.ai/chat/%EB%A6%AC%EC%86%8C%EC%8A%A4-%EC%98%88%EC%82%B0-%EA%B3%84%ED%9A%8D)](리소스-예산-계획)
-
-**이행 문서:**
-- [[단일 노드 → 멀티 노드 확장](https://claude.ai/chat/%EB%8B%A8%EC%9D%BC-%EB%85%B8%EB%93%9C-%EB%A9%80%ED%8B%B0-%EB%85%B8%EB%93%9C-%ED%99%95%EC%9E%A5)](단일-노드-멀티-노드-확장)
-- [[병목 지점 분석 및 해결](https://claude.ai/chat/%EB%B3%91%EB%AA%A9-%EC%A7%80%EC%A0%90-%EB%B6%84%EC%84%9D-%EB%B0%8F-%ED%95%B4%EA%B2%B0)](병목-지점-분석-및-해결)
-
-**비교 분석:**
-- [[아키텍처 변경 로그](https://claude.ai/chat/%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98-%EB%B3%80%EA%B2%BD-%EB%A1%9C%EA%B7%B8)](아키텍처-변경-로그)
-- [[성능 튜닝 적용 사항](https://claude.ai/chat/%EC%84%B1%EB%8A%A5-%ED%8A%9C%EB%8B%9D-%EC%A0%81%EC%9A%A9-%EC%82%AC%ED%95%AD)](성능-튜닝-적용-사항)
-
----
-
-[[← 설계 문서](https://claude.ai/chat/%EC%A0%84%EC%B2%B4-%EC%95%84%ED%82%A4%ED%85%8D%EC%B2%98)](전체-아키텍처) | [[이행 문서 →](https://claude.ai/chat/%EB%8B%A8%EC%9D%BC-%EB%85%B8%EB%93%9C-%EB%A9%80%ED%8B%B0-%EB%85%B8%EB%93%9C-%ED%99%95%EC%9E%A5)](단일-노드-멀티-노드-확장)
